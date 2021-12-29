@@ -4,14 +4,14 @@ This basic tutorial shows how to **store live robot data** in a dedicated log fi
 
 A similar feature has long been available in the Education version of LEGO Mindstorms software, used by FIRST LEGO League teams.
 
-Advanced FTC teams sometimes develop custom data solutions with Android Studio.  This tutorial aims to make basic Datalogging available to less experienced teams using **OnBot Java** and **Blocks**.  It may also inspire a development effort to incorporate broader Datalogging capability into the FTC SDK.
+Advanced FTC teams sometimes develop custom data solutions with Android Studio.  This tutorial aims to make basic Datalogging available to less experienced teams using **OnBot Java** and **FTC Blocks**.  It may also inspire a development effort to incorporate broader Datalogging capability into the FTC SDK.
 
 ## Data Sources
 
 An FTC robot can generate data from many sources:
 
-- analog sensors (e.g. distance sensor)
 - digital sensors (e.g. touch sensor)
+- analog sensors (e.g. potentiometer)
 - standalone I2C sensors (e.g. color sensor)
 - built-in I2C Inertial Measurement Unit (IMU)
 - encoders (DC motor, odometry)
@@ -21,7 +21,7 @@ An FTC robot can generate data from many sources:
 - user input (gamepad data)
 - OpMode variables and index values
 - Android/device data
-- programmmed timers
+- programmed timers
 - etc.
 
 Data can accumulate and change rapidly, often too fast for detailed evaluation from telemetry or human observation.  Also, it can be hard to determine the linked relationships among various data sources.
@@ -35,15 +35,15 @@ Data can accumulate and change rapidly, often too fast for detailed evaluation f
 
 ## Writing a log file, Part 1
 
-To prepare, we create a Java program or class to be used by any OpMode for writing data to a log file.  Enter this code in OnBot Java (OBJ), to use it later in an OBJ OpMode or to support custom Blocks called **myBlocks**.  MyBlocks are covered in a [separate tutorial](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Custom-FTC-Blocks-(myBlocks)) at the FTC wiki.
+To prepare, we create a Java program or <i>class</i>, containing commands or <i>methods</i> to be used by any OpMode for writing data to a log file.  Create this program in OnBot Java (OBJ), to use it later in an OBJ OpMode or to support custom Blocks called **myBlocks**.  MyBlocks are described in a [separate tutorial](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Custom-FTC-Blocks-(myBlocks)) at the FTC wiki.
 
-Creating such a 'utility' class allows each OpMode to use only minimal commands to implement Datalogging.  Most of the preparation and work is done by this utility class, called Datalogger.  Its code is described here in six sections.
+Creating such a 'utility' class allows each OpMode to use simple commands to implement Datalogging.  Most of the preparation and work is done by this utility class, called Datalogger.  Its key lines of code are described here in six sections.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
 ### Constructor
 
-A Java constructor runs once, when the class is set up or **instantiated** in the user's OpMode.  This constructor's only parameter is the user-determined name of the target datalog file.
+A Java constructor runs once, when the class is set up or **instantiated** in the user's OpMode.  This constructor's only parameter is the user-specified name of the target datalog file.
 
 ```java
 public Datalogger (String fileName) {
@@ -89,7 +89,7 @@ public void newLine(){
 }    // end newLine() method
 ```
 
-<i>Note: the lineBuffer tasks need exception handling, omitted here for clarity.</i>
+<i>Note: the writer.write() task needs exception handling, omitted here for clarity.</i>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -120,7 +120,7 @@ public void addField(char c) {
 
 ### Add-data method, for Booleans
 
-Each non-text data type needs its own method to accept the data.  That method, in turn, uses one of the above text-only methods to add the field to the current line.  Here is the method to accept Boolean data.
+Each non-text data type needs its own method to accept the data.  That method, in turn, uses one of the above text-only methods to add the field to the current line.  Here is the method to accept Boolean (true/false) data.
 
 ```java
 // The following (overloaded) method converts Boolean to text 
@@ -130,6 +130,8 @@ public void addField(boolean b) {
      addField(b ? '1' : '0');
 }
 ```
+
+If the parameter b is true, the character '1' is logged.  Otherwise the character '0' is logged.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -184,30 +186,34 @@ In OnBot Java, click the large plus-sign to create a new file named Datalogger.j
 
 Study the Java code and its comments.  Add any comments you think will help you and your teammates later.
 
-This class can be improved to meet formal Java programming guidelines.  The improved version is posted here as [W_Datalogger_v02.java]( ).
+This simple class can be improved to meet Java programming guidelines for encapsulation, and to improve exception handling.  The improved version is posted here as [W_Datalogger_v02.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_Datalogger_v01.java).
 
-Another improvement is to add a second default column: the time (in milliseconds) **between** data readings.  This avoids the need to later calculate the "delta" between chronological time readings.  This version, used for spreadsheets displayed below, is posted here as [W-Datalogger_v03.java](  ).
+Another improvement is to add a second default column: the time (in milliseconds) **between** data readings.  This avoids the need to later calculate the "delta" between chronological time readings.  This version, used for spreadsheets displayed below, is posted here as [W_Datalogger_v03.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_Datalogger_v01.java).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
 ## Writing a log file, Part 2
 
-Now we describe the OpMode that would operate the robot and specify the data to be logged.
+Now we describe a user's OpMode that could operate the robot and log the specified data.
 
 For simplicity, this example uses a REV Control Hub or Expansion Hub with no connected devices (motors, servos or external sensors).  It logs data only from the Inertial Measurement Unit (IMU) contained in the Hub.  The key lines of code for Datalogging are described here.
 
 For **FTC Blocks** users, myBlocks can be created with the following Java code sections, in various arrangements.  The FTC wiki contains a [tutorial on myBlocks](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Custom-FTC-Blocks-(myBlocks)).
 
-At a minimum, myBlocks should be provided for the Datalogger instantiation and its methods addField(), newLine() and closeDataLogger().  Don't forget detailed comments/documentation to describe how to use these myBlocks.
+At a minimum, myBlocks should be provided for the Datalogger **instantiation** and its **methods** addField(), newLine() and closeDataLogger().  Use annotations with detailed comments/documentation describing how to use these myBlocks.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
 ### Set up Datalogger
 
 ```java
-// Instantiate Datalogger class.  The parameter is the user-determined filename.
-imuDL = new Datalogger(logFilename);
+String datalogFilename = "myDatalog_001";   // modify name for each run
+
+// Instantiate Datalogger class.
+imuDL = new Datalogger(datalogFilename);
 ```
+
+Edit the logfile name for each run.  A repeated name will over-write the previous datalog.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -253,7 +259,7 @@ imuDL.newLine();                // end the current set of readings
 
 ### Optional: add telemetry
 
-This allows the user to monitor the Z-angle (heading) while the Control Hub rotates.
+This allows the user to monitor the Z-angle (heading) while the Control Hub or Expansion Hub rotates.
 
 ```java
 // Show live telemetry on the Driver Station screen.
@@ -276,13 +282,22 @@ imuDL.closeDataLogger();            // close Datalogger when finished
 
 ### Full OpMode
 
-Putting these pieces together, with the required import statements and member/variable declarations, gives the basic Java OpMode posted [here](  ).
+Putting these pieces together, with the required import statements and member/variable declarations, gives the complete, basic Java OpMode posted here as [W_DL_OpMode_IMU_v01.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_DL_OpMode_IMU_v01.java).
 
-In OnBot Java, create a new Autonomous OpMode named DL_OpMode_IMU_v01.java or your own preferred filename.  Empty its contents, then copy-and-paste the posted OpMode code into your OpMode file. Click the wrench icon "Build Everything" and wait for the acknowledgement "Build Successful".
+In OnBot Java, click the large plus-sign to create a new Autonomous OpMode named DL_OpMode_IMU_v01.java or your own preferred filename.  Empty its contents, then copy-and-paste the posted Java code into your OpMode file. Click the wrench icon "Build Everything" and wait for the acknowledgement "Build Successful".
 
 Study the Java code and its comments.  Add any comments you think will help you and your teammates later.
 
-A slightly improved version uses a timer to log data on a regular interval, rather than 'as fast as the `while()` loop can cycle'.  It also adds some IMU status telemetry.   This version, used for spreadsheets displayed below, is posted [here] (  ).
+If you copied all three versions of the Datalogger class, select the desired version in two places:
+
+```java
+W_Datalogger_v01 imuDL;             // can update to v02 or v03
+    
+// Instantiate Datalogger class.  Can update to v02 or v03.
+imuDL = new W_Datalogger_v01(datalogFilename);
+```        
+
+A slightly improved version uses a timer to log data on a **regular interval**, rather than 'as fast as the main loop can cycle'.  It also adds some IMU status telemetry.  This version, used for spreadsheets displayed below, is posted here as [W_DL_OpMode_IMU_v02_timed.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_DL_OpMode_IMU_v02_timed.java).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -294,9 +309,13 @@ Touch INIT, wait for acknowledgement (ready for Start).
 
 After touching the Start button, **slowly rotate** the Control Hub or Expansion Hub counter-clockwise (to the left), by hand.  When it has rotated about 90 degrees, touch the Stop button on the DS device.
 
-The test is done!  At this point there should be a new log file on the RC device, in the folder FIRST/Datalogger.
+The test is done!  At this point there should be a new log file on the RC device, in the folder FIRST/Datalogs.
 
-Run only as long as needed.  At some point the RC device may "time out" and crash, possibly failing to close the datalog.
+Run only as long as needed.  At some point the RC device could "time out" and crash, possibly failing to close the datalog.
+
+Do not run the OpMode while the RC device is connected via USB cable (in file transfer or MTP mode) to a Windows laptop.  The datalog file will be created, but no data will be logged to the file.
+
+It's OK to run the OpMode while the RC device is (optionally) connected wirelessly via Android Debug Bridge (adb), described below.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -308,25 +327,49 @@ The simplest way is to plug the RC device into a computer via USB cable.  With t
 
 <i>Note: use the Control Hub's USB-C port, not the the Mini USB port.</i>
 
-For users without Android Studio, skip directly to the section called [Import to spreadsheet](#import-to-spreadsheet).
+If that's convenient enough for you, skip directly to the section called [Import to spreadsheet](#import-to-spreadsheet).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
-## Optional: wireless transfer
+## Optional: connect with adb
 
-It's also possible to connect the RC device wirelessly to a laptop (or desktop with Wi-Fi), using Android Studio.
+It's possible to connect the RC device wirelessly to a laptop (or desktop with Wi-Fi).  The RC device must allow **USB debugging**, which can be turned on in Developer Settings.  Control Hubs allow this by default.
 
-The device must allow USB debugging, which can be turned on in Developer Settings.  Control Hubs allow this by default.
+Also, the laptop must have **Android Debug Bridge** or "adb" installed.  Installing adb is described many places online, and in the FTC wiki at [this page] (https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Managing-a-Control-Hub#connecting-to-the-control-hub-using-wireless-adb).
 
-Also, the laptop must have Android Debug Bridge or "adb" installed.  This process is described in the FTC wiki at [this page] (https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Managing-a-Control-Hub#connecting-to-the-control-hub-using-wireless-adb).
+On the laptop, click the Windows 7 or Windows 10 icon at bottom left corner.  In its search bar, type "cmd" (without quotes).  This opens the Windows **Command Prompt** window.
 
-A simple test of adb installation can be done in the Windows Command Prompt, opened by typing "cmd" (without quotes) at the search bar -- click the Windows 7 or Windows 10 icon at bottom left corner.  Type "adb devices".  An error message will appear if adb is not installed; otherwise a list of devices may appear (OK if blank).
+To test whether adb is already installed, type "adb devices".  An error message will appear if adb is not installed; otherwise a list of devices may appear (OK if blank, for now).
 
 To connect a **Control Hub**, type "adb connect 192.168.43.1:5555" at the command prompt, and wait for acknowledgement.
 
-Connecting an **RC phone** via adb is a longer process.  Briefly, plug phone to laptop, and test for wired adb with "adb devices" (blank result OK).  With laptop and phone on the same Wi-Fi network, Airplane Mode off, get (from Settings) the phone's IP address (e.g. 192.168.1.15).  Put the phone into MTP/file transfer mode, open in Windows Explorer to verify.  At the command prompt, type "adb tcpip 5555", repeat as needed until confirmed with "restarting in TCP mode port: 5555", or 'starting daemon'.  Type "adb connect 192.168.1.15:5555", using the phone's actual IP address; wait for confirming reply.  Done!  Unplug USB cable.
+Connecting an **RC phone** via adb is a longer process.  Briefly, plug phone to laptop, and test for wired adb with "adb devices" (blank result OK).  With laptop and phone on the same Wi-Fi network, Airplane Mode off, get (from Settings) the phone's IP address (e.g. 192.168.1.15).  Put the phone into MTP/file transfer mode, open in Windows Explorer to verify.  At the command prompt, type "adb tcpip 5555", repeat as needed until confirmed with "restarting in TCP mode port: 5555", or 'starting daemon'.  Type "adb connect 192.168.1.15:5555", using the phone's actual IP address; wait for confirming reply.  Done!  Unplug the USB cable.
 
-With the Control Hub or RC phone connected via adb, open Android Studio (any project) and click ["Device Explorer"](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-01-marked.png) at right edge.  Navigate to device folder [FIRST/Datalogs](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-02-marked.png).  Right-click log file, choose ["Save As..."](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-03-marked.png), navigate to [laptop target folder](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-04-marked.png), click OK.  This [copies the log file](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-05-marked.png) to the laptop target folder, with [confirmation](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-06-marked.png).
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
+
+## Optional: wireless transfer with adb
+
+With adb in place, copying a file from the connected device to your laptop can be done with a single "pull" command.  For example:
+
+`adb pull /sdcard/FIRST/Datalogs/myDatalog_001.csv C:\Users\Chris\Documents`
+
+The 'source' field is the datalog filename on the RC device.  The 'target' field is the desired destination folder on your laptop.  Uppercase is not required, but pay attention to forward- and back-slashes.
+
+And yes, it is really that easy.  (There's also a "push" command.)
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
+
+## Optional: wireless transfer with Android Studio
+
+You could transfer the datalog file with Android Studio, used here for its file manager, not for programming.  These steps are not as fast as "adb pull", but the file manager allows you to see and navigate the source and target folders.
+
+With the Control Hub or RC phone connected via adb, open Android Studio (any project) and click ["Device Explorer"](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-01-marked.png) at right edge.  
+
+In Device Explorer, navigate to the device folder [FIRST/Datalogs](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-02-marked.png).
+
+Right-click the log file, choose ["Save As..."](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-03-marked.png).  At the next window, navigate to the [laptop target folder](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-04-marked.png), click OK.
+
+This [copies the log file](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-05-marked.png) to the laptop target folder, confirmed with [Windows Explorer](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-06-marked.png).
 
 To **refresh** the directory listing, re-select the RC device from the top pull-down menu, just below the heading "Device File Explorer".
 
@@ -394,9 +437,9 @@ Google Sheets offers many more data evaluation features, beyond the scope of thi
 
 ## Summary
 
-FTC Blocks and Java programmers can use Datalogging to solve problems and improve robot performance.
+Teams using FTC Blocks and OnBot Java can use Datalogging to solve problems and improve robot performance.  Teams using Android Studio can use all the same Java code described above.
 
-Students will benefit from this valuable skill, widely used in professional fields such as engineering, scientific research, medicine, social media and marketing, business management, and many more.
+FTC students will benefit from this valuable skill, widely used in professional fields such as engineering, scientific research, medicine, social media and marketing, business management, and many more.
 
 You are encouraged to submit and describe other examples that worked for you.
 
