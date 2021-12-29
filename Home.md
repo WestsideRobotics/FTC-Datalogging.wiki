@@ -49,7 +49,7 @@ A Java constructor runs once, when the class is set up or **instantiated** in th
 public Datalogger (String fileName) {
 
      // Build the path with the filename provided by the calling OpMode.
-     String directoryPath    = "/sdcard/FIRST/DataLogger";
+     String directoryPath    = "/sdcard/FIRST/Datalogs";
      String filePath         = directoryPath + "/" + fileName + ".csv";
    
      new File(directoryPath).mkdir();  // create the directory if needed
@@ -58,10 +58,12 @@ public Datalogger (String fileName) {
       writer = new FileWriter(filePath);
       lineBuffer = new StringBuffer(128);
       timeBase = System.currentTimeMillis();
-      addField("time");                // first/default column heading
+      addField("Time");                // first/default column heading
 
 }     // end constructor
 ```
+
+<i>Note: the FileWriter() and StringBuffer() tasks need exception handling, omitted here for clarity.</i>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -80,11 +82,14 @@ public void newLine(){
      // Update and log the default first column (time of reading).
      milliTime   = System.currentTimeMillis();
 
-     // Divide milliseconds by 1,000 to log seconds.
-     addField(String.format("%.3f",(milliTime - msBase) / 1.0E3));
+     // Divide milliseconds by 1,000 to log seconds, in field named Time.
+     // 1,000 expressed in scientific notation to meet Java type "long".
+     addField(String.format("%.3f",(milliTime - timeBase) / 1.0E3));
 
 }    // end newLine() method
 ```
+
+<i>Note: the lineBuffer tasks need exception handling, omitted here for clarity.</i>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -99,8 +104,8 @@ The Datalogger utility class builds a datalog file containing **only text**, sep
 public void addField(String s) {
      if (lineBuffer.length()>0) {
          lineBuffer.append(',');
-      }
-      lineBuffer.append(s);
+     }
+     lineBuffer.append(s);
 }
 
 public void addField(char c) {
@@ -130,7 +135,7 @@ public void addField(boolean b) {
 
 ### Add-data methods, for numbers
 
-These (overloaded) methods accept various **numeric types**, all converted to type **String** by the method listed above.  Not to worry!  Spreadsheet programs typically interpret these correctly as numbers.
+These (overloaded) methods accept various **numeric types**, all converted to type **String** for the method listed above.  Not to worry!  Spreadsheet programs typically interpret these correctly as numbers.
 
 ```java
 public void addField(byte b) {
@@ -165,11 +170,13 @@ public void closeDataLogger() {
 }
 ```
 
+<i>Note: the writer.close() task needs exception handling, omitted here for clarity.</i>
+
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
 ### Full Datalogger class
 
-Putting these 6 pieces together, with the required import statements and member/variable declarations, gives the basic Java class posted [here](  ).
+The above 6 code sections are put together with their required import statements, member/variable declarations and exception handling.  This gives a basic Java class called posted here as [W_Datalogger_v01.java](  ).
 
 Connect your programming laptop to a Control Hub, or to an RC phone with Expansion Hub.  The robot's active Configuration must include the built-in IMU, with its default name "imu".  (This should already be present.)
 
@@ -177,9 +184,9 @@ In OnBot Java, create a new file named Datalogger.java.  Empty its contents, the
 
 Study the Java code and its comments.  Add any comments you think will help you and your teammates later.
 
-This class can be made somewhat more robust with exception handling, and made to conform with proper Java programming guidelines.  The improved version is posted [here]( ).
+This class can be improved to meet formal Java programming guidelines.  The improved version is posted here as [W_Datalogger_v02.java]( ).
 
-Another improvement is to add a second default column: the time (in milliseconds) **between** data readings.  This avoids the need to later calculate the "delta" between chronological time readings.  This version, used for spreadsheets displayed below, is posted [here] (  ).
+Another improvement is to add a second default column: the time (in milliseconds) **between** data readings.  This avoids the need to later calculate the "delta" between chronological time readings.  This version, used for spreadsheets displayed below, is posted here as [W-Datalogger_v03.java](  ).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -191,7 +198,7 @@ For simplicity, this example uses a REV Control Hub or Expansion Hub with no con
 
 For **FTC Blocks** users, myBlocks can be created with the following Java code sections, in various arrangements.  The FTC wiki contains a [tutorial on myBlocks](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Custom-FTC-Blocks-(myBlocks)).
 
-At a minimum, myBlocks should be provided for the Datalogger instantiation, and its addField() and newLine() methods.  Don't forget detailed comments/documentation to describe how to use these myBlocks.
+At a minimum, myBlocks should be provided for the Datalogger instantiation and its methods addField(), newLine() and closeDataLogger().  Don't forget detailed comments/documentation to describe how to use these myBlocks.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -295,7 +302,7 @@ The test is done!  At this point there should be a new log file on the RC device
 
 After being closed (by the OpMode), the log file can be copied from the RC phone or Control Hub.
 
-The simplest way is to plug the RC device into a computer via USB cable.  With the device connected for file transfer (Media Transfer Protocol or MTP mode), use the computer's file manager to locate the RC folder called FIRST/Datalogger.  Copy-and-paste the log file to the computer.
+The simplest way is to plug the RC device into a computer via USB cable.  With the device connected for file transfer (Media Transfer Protocol or MTP mode), use the computer's file manager to locate the RC folder called FIRST/Datalogs.  Copy-and-paste the log file to the computer.
 
 <i>Note: use the Control Hub's USB-C port, not the the Mini USB port.</i>
 
@@ -315,7 +322,7 @@ A simple test of adb installation can be done in the Windows Command Prompt, ope
 
 Connecting an **RC phone** via adb is a longer process.  Briefly, plug phone to laptop, and test for wired adb with "adb devices" (blank result OK).  With laptop and phone on same Wi-Fi network, airplane mode off, get phone IP address (e.g. 192.16.81.15).  With phone still plugged into laptop, MTP mode, open in Windows Explorer to verify.  At command prompt, type "adb tcpip 5555", repeat as needed until confirmed, unplug USB.
 
-With the Control Hub or RC phone connected via adb, open Android Studio and click ["Device Explorer"](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-01-marked.png) at right edge.  Navigate to device folder [FIRST/Datalogger](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-02-marked.png).  Right-click log file, choose ["Save As..."](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-03-marked.png), navigate to [laptop target folder](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-04-marked.png), click OK.  This [copies the log file](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-05-marked.png) to the [laptop target folder](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-06-marked.png).
+With the Control Hub or RC phone connected via adb, open Android Studio and click ["Device Explorer"](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-01-marked.png) at right edge.  Navigate to device folder [FIRST/Datalogs](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-02-marked.png).  Right-click log file, choose ["Save As..."](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-03-marked.png), navigate to [laptop target folder](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-04-marked.png), click OK.  This [copies the log file](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-05-marked.png) to the [laptop target folder](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-06-marked.png).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
