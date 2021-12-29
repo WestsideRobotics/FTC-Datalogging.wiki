@@ -83,8 +83,8 @@ public void newLine(){
      milliTime   = System.currentTimeMillis();
 
      // Divide milliseconds by 1,000 to log seconds, in field named Time.
-     // 1,000 expressed in scientific notation to meet Java type "long".
-     addField(String.format("%.3f",(milliTime - timeBase) / 1.0E3));
+     // The math expression has Java type "long", hence the 1000.0 decimal.
+     addField(String.format("%.3f",(milliTime - timeBase) / 1000.0));
 
 }    // end newLine() method
 ```
@@ -176,11 +176,11 @@ public void closeDataLogger() {
 
 ### Full Datalogger class
 
-The above 6 code sections are put together with their required import statements, member/variable declarations and exception handling.  This gives a basic Java class called posted here as [W_Datalogger_v01.java](  ).
+The above 6 code sections are put together with their required import statements, member/variable declarations and exception handling.  This gives a complete, basic Java class posted here as [W_Datalogger_v01.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_Datalogger_v01.java).
 
 Connect your programming laptop to a Control Hub, or to an RC phone with Expansion Hub.  The robot's active Configuration must include the built-in IMU, with its default name "imu".  (This should already be present.)
 
-In OnBot Java, create a new file named Datalogger.java.  Empty its contents, then copy-and-paste the posted code into that file. Click the wrench icon "Build Everything" and wait for the acknowledgement "Build Successful".
+In OnBot Java, click the large plus-sign to create a new file named Datalogger.java.  Empty its contents, then copy-and-paste the posted Example code into that file. Click the wrench icon "Build Everything" and wait for the acknowledgement "Build Successful".
 
 Study the Java code and its comments.  Add any comments you think will help you and your teammates later.
 
@@ -294,7 +294,9 @@ Touch INIT, wait for acknowledgement (ready for Start).
 
 After touching the Start button, **slowly rotate** the Control Hub or Expansion Hub counter-clockwise (to the left), by hand.  When it has rotated about 90 degrees, touch the Stop button on the DS device.
 
-The test is done!  At this point there should be a new log file on the RC device, in the folder FIRST/Datalogger. 
+The test is done!  At this point there should be a new log file on the RC device, in the folder FIRST/Datalogger.
+
+Run only as long as needed.  At some point the RC device may "time out" and crash, possibly failing to close the datalog.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -318,28 +320,31 @@ The device must allow USB debugging, which can be turned on in Developer Setting
 
 Also, the laptop must have Android Debug Bridge or "adb" installed.  This process is described in the FTC wiki at [this page] (https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Managing-a-Control-Hub#connecting-to-the-control-hub-using-wireless-adb).
 
-A simple test of adb installation can be done in the Windows Command Prompt, opened by typing "cmd" (without quotes) at the search bar -- click the Windows 7 or Windows 10 icon at bottom left corner.  For **Control Hub**, type "adb connect 192.168.43.1:5555" at the command prompt, and wait for acknowledgement.
+A simple test of adb installation can be done in the Windows Command Prompt, opened by typing "cmd" (without quotes) at the search bar -- click the Windows 7 or Windows 10 icon at bottom left corner.  Type "adb devices".  An error message will appear if adb is not installed; otherwise a list of devices may appear (OK if blank).
 
-Connecting an **RC phone** via adb is a longer process.  Briefly, plug phone to laptop, and test for wired adb with "adb devices" (blank result OK).  With laptop and phone on same Wi-Fi network, airplane mode off, get phone IP address (e.g. 192.16.81.15).  With phone still plugged into laptop, MTP mode, open in Windows Explorer to verify.  At command prompt, type "adb tcpip 5555", repeat as needed until confirmed, unplug USB.
+To connect a **Control Hub**, type "adb connect 192.168.43.1:5555" at the command prompt, and wait for acknowledgement.
 
-With the Control Hub or RC phone connected via adb, open Android Studio and click ["Device Explorer"](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-01-marked.png) at right edge.  Navigate to device folder [FIRST/Datalogs](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-02-marked.png).  Right-click log file, choose ["Save As..."](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-03-marked.png), navigate to [laptop target folder](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-04-marked.png), click OK.  This [copies the log file](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-05-marked.png) to the [laptop target folder](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-06-marked.png).
+Connecting an **RC phone** via adb is a longer process.  Briefly, plug phone to laptop, and test for wired adb with "adb devices" (blank result OK).  With laptop and phone on the same Wi-Fi network, Airplane Mode off, get (from Settings) the phone's IP address (e.g. 192.168.1.15).  Put the phone into MTP/file transfer mode, open in Windows Explorer to verify.  At the command prompt, type "adb tcpip 5555", repeat as needed until confirmed with "restarting in TCP mode port: 5555", or 'starting daemon'.  Type "adb connect 192.168.1.15:5555", using the phone's actual IP address; wait for confirming reply.  Done!  Unplug USB cable.
+
+With the Control Hub or RC phone connected via adb, open Android Studio (any project) and click ["Device Explorer"](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-01-marked.png) at right edge.  Navigate to device folder [FIRST/Datalogs](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-02-marked.png).  Right-click log file, choose ["Save As..."](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-03-marked.png), navigate to [laptop target folder](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-04-marked.png), click OK.  This [copies the log file](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-05-marked.png) to the laptop target folder, with [confirmation](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-06-marked.png).
+
+To **refresh** the directory listing, re-select the RC device from the top pull-down menu, just below the heading "Device File Explorer".
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
 ## Import to spreadsheet
 
-Now the CSV file is stored on the computer.  Double-clicking the filename will open it in the default application, typically a spreadsheet program.
-This tutorial covers Microsoft Excel and Google Sheets, two popular spreadsheet programs with built-in charting and graphing.
+Now the CSV file is stored on the computer.  The goal is to import this data to a **spreadsheet program** for evaluation.  This tutorial covers Microsoft Excel and Google Sheets, two popular spreadsheets with built-in charting and graphing.
 
-For this example datalog, the OpMode was started, then the REV Control Hub was manually (slowly) rotated past 90 degrees, then the OpMode was stopped.  This took about 15 seconds overall.
+For the following example datalog, the OpMode was started, then the REV Control Hub was manually (slowly) rotated past 90 degrees, then the OpMode was stopped.  This took about 15 seconds overall.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
 ## Charting with Excel
 
-On the computer, double-click the CSV filename to automatically open it in Excel.  Or, right-click and choose "Open with...", then choose Microsoft Excel.
+On the computer, double-clicking the CSV filename may automatically open it in the default application such as Microsoft Excel (if installed).  Or, right-click and choose "Open with...", then choose Excel.
 
-The file will open, showing 3 or 4 columns and many rows of data.  Click on the column heading (letter C or D) over "IMU Heading Angle"; this is the data to be charted.
+The file will open, showing several columns and many rows of data.  Click on the column heading (letter C or D) over "IMU Heading Angle"; this is the data to be charted.
 
 <p align="center">[[/images/Excel-01-marked.png|Excel-01-marked]]
 
@@ -373,7 +378,7 @@ For this example, the default settings are good, as shown by the yellow check-ma
  
 <p align="center">[[/images/Sheets-03-marked.png|Sheets-03-marked]]
 
-The file will open, showing 3 or 4 columns and many rows of data.  Click on the column heading (letter C or D) over "IMU Heading Angle"; this is the data to be charted.
+The file will open, showing several columns and many rows of data.  Click on the column heading (letter C or D) over "IMU Heading Angle"; this is the data to be charted.
 
 As shown below, click "Insert", then "Chart".  This will insert a simple line graph of the IMU heading data, as shown below.
   
@@ -391,7 +396,7 @@ Google Sheets offers many more data evaluation features, beyond the scope of thi
 
 FTC Blocks and Java programmers can use Datalogging to solve problems and improve robot performance.
 
-This will be a valuable skill, widely used in professional fields such as engineering, scientific research, medicine, social media and marketing, business management, and many more.
+Students will benefit from this valuable skill, widely used in professional fields such as engineering, scientific research, medicine, social media and marketing, business management, and many more.
 
 You are encouraged to submit and describe other examples that worked for you.
 
