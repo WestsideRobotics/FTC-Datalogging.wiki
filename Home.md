@@ -186,9 +186,9 @@ In OnBot Java, click the large plus-sign to create a new file named Datalogger.j
 
 Study the Java code and its comments.  Add any comments you think will help you and your teammates later.
 
-This simple class can be improved to meet Java programming guidelines for encapsulation, and to improve exception handling.  The improved version is posted here as [W_Datalogger_v02.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_Datalogger_v01.java).
+This simple class can be improved to meet Java programming guidelines for encapsulation, and to improve exception handling.  The improved version is posted here as [W_Datalogger_v02.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_Datalogger_v02.java).
 
-Another improvement is to add a second default column: the time (in milliseconds) **between** data readings.  This avoids the need to later calculate the "delta" between chronological time readings.  This version, used for spreadsheets displayed below, is posted here as [W_Datalogger_v03.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_Datalogger_v01.java).
+Another improvement is to add a second default column: the time (in milliseconds) **between** data readings.  This avoids the need to later calculate the "delta" between chronological time readings.  This version, used for spreadsheets displayed below, is posted here as [W_Datalogger_v03.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_Datalogger_v03.java).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -335,7 +335,7 @@ If that's convenient enough for you, skip directly to the section called [Import
 
 It's possible to connect the RC device wirelessly to a laptop (or desktop with Wi-Fi).  The RC device must allow **USB debugging**, which can be turned on in Developer Settings.  Control Hubs allow this by default.
 
-Also, the laptop must have **Android Debug Bridge** or "adb" installed.  Installing adb is described many places online, and in the FTC wiki at [this page] (https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Managing-a-Control-Hub#connecting-to-the-control-hub-using-wireless-adb).
+Also, the laptop must have **Android Debug Bridge** or "adb" installed.  Installing adb is described many places online, and in the FTC wiki at [this page](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Managing-a-Control-Hub#connecting-to-the-control-hub-using-wireless-adb).
 
 On the laptop, click the Windows 7 or Windows 10 icon at bottom left corner.  In its search bar, type "cmd" (without quotes).  This opens the Windows **Command Prompt** window.
 
