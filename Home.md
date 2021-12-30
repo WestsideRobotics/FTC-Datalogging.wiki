@@ -1,4 +1,7 @@
+
 ## Introduction
+
+12-29-2021  FIRST DRAFT - LAUGHING ALLOWED
 
 This basic tutorial shows how to **store live robot data** in a dedicated log file on the RC device, ready for **spreadsheet** evaluation and charting.
 
