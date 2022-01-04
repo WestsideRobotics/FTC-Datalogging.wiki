@@ -425,6 +425,8 @@ This will insert a simple line graph of the IMU heading data, as shown below.
 
 If you "Save As" Excel format, your original CSV file will not be affected.
 
+Excel locks any open file.  Close Excel, or the open CSV file, to allow an `adb pull` of another datalog with the same filename.  Or, use the sample OpMode's `datalogFilename` variable to uniquely name each CSV file.
+
 Excel offers many more data evaluation features, beyond the scope of this tutorial.  You are encouraged to learn and explore those features, ultimately providing a better understanding of robot performance.  This may help you with troubleshooting, optimization and robot design.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
