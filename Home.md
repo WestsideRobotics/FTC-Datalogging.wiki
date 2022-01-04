@@ -41,7 +41,11 @@ Data can accumulate and change rapidly, often too fast for detailed evaluation f
 
 To prepare, we create a Java program or <i>class</i>, containing commands or <i>methods</i> to be used by any OpMode for writing data to a log file.  Create this program in OnBot Java (OBJ), to use it later in an OBJ OpMode or to support custom Blocks called **myBlocks**.  MyBlocks are described in a [separate tutorial](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Custom-FTC-Blocks-(myBlocks)) at the FTC wiki.
 
-Creating such a 'utility' class allows each OpMode to use simple commands to implement Datalogging.  Most of the preparation and work is done by this utility class, called Datalogger.  Its key lines of code are described here in six sections.
+Creating such a 'utility' class allows each OpMode to use simple commands, or <i>methods</i>, to implement Datalogging.  Most of the preparation and work is done by the methods of this utility class, called Datalogger.
+
+Ultimately the log file will contain multiple lines of text, where each line is a set of Comma Separated Values (CSV).  To build this file, the OpMode uses one Datalogger method to append, or add, each data value to a single line of text.  The OpMode uses another method to write that line to the log file, with an automatically included timestamp. This process is repeated to build up a record over time, then the OpMode uses a final method to close the datalog.
+
+The Datalogger class' key lines of code are described here in six sections.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -124,7 +128,9 @@ public void addField(char c) {
 
 ### AddField method, for Booleans
 
-Each non-text data type needs its own method to accept the data.  That method, in turn, uses one of the above text-only methods to add the field to the current line.  Here is the method to accept Boolean (true/false) data.
+Each non-text data type needs its own method to accept the data, and convert it into Java type `String` or `char`.  That method, in turn, uses one of the above text-only methods to **append the field** to the end of the current line.
+
+Here is the method to accept Boolean (true/false) data.
 
 ```java
 // The following (overloaded) method converts Boolean to text 
@@ -141,7 +147,7 @@ If the parameter b is true, the character '1' is logged.  Otherwise the characte
 
 ### AddField methods, for numbers
 
-These (overloaded) methods accept various **numeric types**, all converted to type **String** for the method listed above.  Not to worry!  Spreadsheet programs typically interpret these correctly as numbers.
+These (overloaded) methods accept various **numeric types**, all converted to type `String` for the method listed above.  Not to worry!  Spreadsheet programs typically interpret these correctly as numbers.
 
 ```java
 public void addField(byte b) {
