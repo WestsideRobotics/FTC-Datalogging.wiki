@@ -165,6 +165,8 @@ public void addField(double d) {
 }
 ```
 
+Note that `int` values will be processed as `long`, through Java's implicit type casting or type promotion.
+
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
 ### Closing method
