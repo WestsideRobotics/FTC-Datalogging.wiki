@@ -2,7 +2,7 @@
 ## Introduction
 
 1-3-2022  second draft - in process
-12-29-2021  FIRST DRAFT 
+<br>12-29-2021  FIRST DRAFT 
 
 This basic tutorial shows how to **store live robot data** in a dedicated log file on the RC device, ready for **spreadsheet** evaluation and charting.
 
@@ -263,7 +263,7 @@ imuDL.newLine();                // end the current set of readings
 
 ### Optional: add DS telemetry
 
-Driver Station (DS) telemetry allows the user to monitor the Z-angle (heading) while the Control Hub or Expansion Hub rotates.
+Driver Station (DS) telemetry allows the user to monitor the Z-angle (heading) while manually rotating the Control Hub or Expansion Hub.
 
 ```java
 // Show live telemetry on the Driver Station screen.
@@ -272,8 +272,7 @@ telemetry.addData("myHeading", "%.1f", myHeading);
 telemetry.update();
 ```
 
-These telemetry commands send data only to the Driver Station (DS) screen, not to the datal is **not** the same task as logging data to the datalog file.
-
+These optional telemetry commands send data only to the Driver Station (DS) screen, not to the datalog file.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
