@@ -377,9 +377,17 @@ With adb in place, copying a file from the connected device to your laptop can b
 
 `adb pull /sdcard/FIRST/Datalogs/myDatalog_001.csv C:\Users\Chris\Documents`
 
-The 'source' field is the datalog filename on the RC device.  The 'target' field is the desired destination folder on your laptop.  Uppercase is not required, but pay attention to forward- and back-slashes.
+The 'source' field is the datalog **filename** on the RC device.  The 'target' field is the desired destination **folder** on your laptop.  
 
 And yes, it is really that easy.  (There's also a "push" command.)
+
+Some notes:
+
+- Uppercase/lowercase is optional, but pay attention to forward- and back-slashes.
+
+- Datalog files with the same name will be overwritten in the target folder.  Use the sample OpMode's `datalogFilename` variable to uniquely name each CSV file.
+
+- If a folder or file name contains a space (blank character), enclose the entire pathname in double-quotes.  For example, "C:\Users\Public\My Documents".
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
