@@ -1,7 +1,8 @@
 
 ## Introduction
 
-12-29-2021  FIRST DRAFT - LAUGHING ALLOWED
+1-3-2022  second draft - in process
+12-29-2021  FIRST DRAFT 
 
 This basic tutorial shows how to **store live robot data** in a dedicated log file on the RC device, ready for **spreadsheet** evaluation and charting.
 
@@ -70,7 +71,7 @@ public Datalogger (String fileName) {
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
-### New-line method
+### NewLine method
 
 ```java
 // The OpMode calls this method to complete the current line (row) of data
@@ -96,7 +97,7 @@ public void newLine(){
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
-### Add-data methods, for text
+### AddField methods, for text
 
 The Datalogger utility class builds a datalog file containing **only text**, separated by commas.  Text can be of Java type `String` or `char`, handled by these two methods.
 
@@ -121,7 +122,7 @@ public void addField(char c) {
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
-### Add-data method, for Booleans
+### AddField method, for Booleans
 
 Each non-text data type needs its own method to accept the data.  That method, in turn, uses one of the above text-only methods to add the field to the current line.  Here is the method to accept Boolean (true/false) data.
 
@@ -138,7 +139,7 @@ If the parameter b is true, the character '1' is logged.  Otherwise the characte
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
-### Add-data methods, for numbers
+### AddField methods, for numbers
 
 These (overloaded) methods accept various **numeric types**, all converted to type **String** for the method listed above.  Not to worry!  Spreadsheet programs typically interpret these correctly as numbers.
 
@@ -197,9 +198,9 @@ Another improvement is to add a second default column: the time (in milliseconds
 
 ## Writing a log file, Part 2
 
-Now we describe a user's OpMode that could operate the robot and log the specified data.
+Now we describe a **user's OpMode** that could operate the robot and log the specified data.
 
-For simplicity, this example uses a REV Control Hub or Expansion Hub with no connected devices (motors, servos or external sensors).  It logs data only from the Inertial Measurement Unit (IMU) contained in the Hub.  The key lines of code for Datalogging are described here.
+For simplicity, this example uses a REV Control Hub or Expansion Hub with no connected devices (motors, servos or external sensors).  It logs data only from the **Inertial Measurement Unit (IMU)** contained in the Hub.  The key lines of code for Datalogging are described here.
 
 For **FTC Blocks** users, myBlocks can be created with the following Java code sections, in various arrangements.  The FTC wiki contains a [tutorial on myBlocks](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Custom-FTC-Blocks-(myBlocks)).
 
@@ -260,9 +261,9 @@ imuDL.newLine();                // end the current set of readings
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
-### Optional: add telemetry
+### Optional: add DS telemetry
 
-This allows the user to monitor the Z-angle (heading) while the Control Hub or Expansion Hub rotates.
+Driver Station (DS) telemetry allows the user to monitor the Z-angle (heading) while the Control Hub or Expansion Hub rotates.
 
 ```java
 // Show live telemetry on the Driver Station screen.
@@ -270,6 +271,9 @@ telemetry.addData("Count", readCount);
 telemetry.addData("myHeading", "%.1f", myHeading);
 telemetry.update();
 ```
+
+These telemetry commands send data only to the Driver Station (DS) screen, not to the datal is **not** the same task as logging data to the datalog file.
+
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -340,13 +344,23 @@ It's possible to connect the RC device wirelessly to a laptop (or desktop with W
 
 Also, the laptop must have **Android Debug Bridge** or "adb" installed.  Installing adb is described many places online, and in the FTC wiki at [this page](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Managing-a-Control-Hub#connecting-to-the-control-hub-using-wireless-adb).
 
-On the laptop, click the Windows 7 or Windows 10 icon at bottom left corner.  In its search bar, type "cmd" (without quotes).  This opens the Windows **Command Prompt** window.
+On the laptop, click the Windows 7 or Windows 10 icon at bottom left corner.  In its search bar, type `cmd` to open the Windows **Command Prompt** window.
 
-To test whether adb is already installed, type "adb devices".  An error message will appear if adb is not installed; otherwise a list of devices may appear (OK if blank, for now).
+To test whether adb is already installed, type `adb devices`.  An error message will appear if adb is not installed; otherwise a list of devices may appear (OK if blank, for now).
 
-To connect a **Control Hub**, type "adb connect 192.168.43.1:5555" at the command prompt, and wait for acknowledgement.
+To connect a **Control Hub**, type `adb connect 192.168.43.1:5555` at the command prompt, and wait for acknowledgement.
 
-Connecting an **RC phone** via adb is a longer process.  Briefly, plug phone to laptop, and test for wired adb with "adb devices" (blank result OK).  With laptop and phone on the same Wi-Fi network, Airplane Mode off, get (from Settings) the phone's IP address (e.g. 192.168.1.15).  Put the phone into MTP/file transfer mode, open in Windows Explorer to verify.  At the command prompt, type "adb tcpip 5555", repeat as needed until confirmed with "restarting in TCP mode port: 5555", or 'starting daemon'.  Type "adb connect 192.168.1.15:5555", using the phone's actual IP address; wait for confirming reply.  Done!  Unplug the USB cable.
+Connecting an **RC phone** via adb can be done in two ways: with Wi-Fi Direct, or with standard Wi-Fi.
+
+- For both methods, plug RC phone into laptop with USB cable; optional to set file transfer (MTP) mode.  If a pop-up appears, check the box to allow USB Debugging.
+
+- At the command prompt, type `adb tcpip 5555`.  Wait for message "restarting in TCP mode port: 5555".  Optional to confirm wired connection with `adb devices`.  Unplug the USB cable.  
+
+- **Wi-Fi Direct method:** open the FTC RC app.  Connect the laptop's Wi-Fi to the RC phone's network, as usual for Blocks/OnBot Java programming.  At the command prompt, type `adb connect 192.168.49.1:5555`; receive confirmation.
+
+- **Standard Wi-Fi method:** with laptop and phone on the same standard Wi-Fi network, Airplane Mode off, get (from Settings) the phone's IP address (e.g. 192.168.1.15).  Type `adb connect 192.168.1.15:5555`, using the phone's actual IP address; receive confirmation.
+
+- For both methods, optional to confirm wireless connection with `adb devices`.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
