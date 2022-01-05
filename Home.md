@@ -284,6 +284,29 @@ These optional telemetry commands send data only to the Driver Station (DS) scre
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
+### Looping for time
+
+Instead of looping 'forever', you could collect data for a specific amount of time by using a **custom timer** for the `while()` loop.
+
+In a linear OpMode, the corresponding Java code can look like this:
+
+```java
+// Put these 2 lines before waitForStart().
+ElapsedTime logTimer = new ElapsedTime(ElapsedTime.Resolution.SECONDS);
+double logDuration = 5;	   // time limit in seconds
+
+logTimer.reset();	   // put this immediately before the while() loop
+while (logTimer.time() < logDuration && opModeIsActive()) {
+
+     // collect and log data here, optional to show DS telemetry 
+
+}
+```
+
+Blocks programmers can refer to this [loop timer example](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Timers-in-FTC-Blocks#1-loop-for-time).  It's part of an FTC Wiki tutorial on [FTC Timers](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Timers-in-FTC-Blocks), useful for Blocks and Java programmers.
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
+
 ### Close Datalogging
 
 This housekeeping step must be performed when Datalogging is complete.
