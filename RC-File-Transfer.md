@@ -24,13 +24,19 @@ The simplest way is to plug the RC device into a computer via USB cable.
 
 ## Wireless connection with adb
 
-It's possible to connect the RC device wirelessly to a laptop (or desktop with Wi-Fi).  The RC device must allow **USB debugging**, which can be turned on in Developer Settings.  Control Hubs allow this by default.
+It's possible to connect the RC device wirelessly to a laptop (or desktop with Wi-Fi).  The RC device must allow **USB debugging**, which can be turned on in Developer Options.
 
-Also, the laptop must have **Android Debug Bridge** or "adb" installed.  Installing adb is described many places online, and in the FTC wiki at [this page](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Managing-a-Control-Hub#connecting-to-the-control-hub-using-wireless-adb).
+- Control Hubs allow USB debugging by default.
 
-On the laptop, click the Windows 7 or Windows 10 icon at bottom left corner.  In its search bar, type `cmd` to open the Windows **Command Prompt** window.
+- For RC phones, open Settings and "About phone".  Tap 7 times on "Build number".  Now "Developer Options" will appear under Settings/System/(Advanced); turn on USB debugging.
 
-To test whether adb is already installed, type `adb devices`.  An error message will appear if adb is not installed; otherwise a list of devices may appear (OK if blank, for now).
+- At first connection to a laptop, check the box to allow USB debugging from that computer.
+
+Also, the laptop must have **Android Debug Bridge** or "adb" installed.  Installing adb is described many places online, and in the FTC Wiki at [this page](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Managing-a-Control-Hub#connecting-to-the-control-hub-using-wireless-adb).
+
+After completing those two set-up steps, click the laptop's Windows 10 or Windows 7 icon at bottom left corner.  In its search bar, type `cmd` to open the Windows **Command Prompt** window.
+
+To verify that adb is already installed, type `adb devices`.  An error message will appear if adb is not installed; otherwise a list of devices may appear (OK if blank, for now).
 
 To connect a **Control Hub**, type `adb connect 192.168.43.1:5555` at the command prompt, and wait for acknowledgement.
 
