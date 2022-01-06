@@ -346,87 +346,31 @@ Touch INIT, wait for acknowledgement (ready for Start).
 
 After touching the Start button, **slowly rotate** the Control Hub or Expansion Hub counter-clockwise (to the left), by hand.  When it has rotated about 90 degrees, touch the Stop button on the DS device.
 
-The test is done!  At this point there should be a new log file on the RC device, in the folder FIRST/Datalogs.
+The test is done!  At this point there should be a new log file on the RC device, in the folder `/sdcard/FIRST/java/src/Datalogs`.
 
-Run only as long as needed.  At some point the RC device could "time out" and crash, possibly failing to close the datalog.
+- Run only as long as needed.  At some point the RC device could "time out" and crash, possibly failing to close the datalog.
 
-Do not run the OpMode while the RC device is connected via USB cable (in file transfer or MTP mode) to a Windows laptop.  The datalog file will be created, but no data will be logged to the file.
+- Do not run the OpMode while the RC device is connected via USB cable (in file transfer or MTP mode) to a Windows laptop.  The datalog file will be created, but no data will be logged to the file.
 
-It's OK to run the OpMode while the RC device is (optionally) connected wirelessly via Android Debug Bridge (adb), described below.
+- It's OK to run the OpMode while the RC device is (optionally) connected wirelessly via Android Debug Bridge (adb), if used.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
 ## Transfer log file
 
-After being closed (by the OpMode), the log file can be copied from the RC phone or Control Hub.
+After being closed (by the OpMode), the log file can be downloaded or copied from the RC phone or Control Hub.
 
-The simplest way is to plug the RC device into a computer via USB cable.  With the device connected for file transfer (Media Transfer Protocol or MTP mode), use the computer's file manager to locate the RC folder called FIRST/Datalogs.  Copy-and-paste the log file to the computer.
+The sample Java class "Datalogger" stores log files in the folder `/sdcard/FIRST/java/src/Datalogs`.  This makes Datalogs and its log files **appear in the OnBot Java screen**, at the left side.
 
-<i>Note: use the Control Hub's USB-C port, not the the Mini USB port.</i>
+**Refresh the Chrome browser**, to update the folder listing.  Click on a datalog filename to see its contents.
 
-If that's convenient enough for you, skip directly to the section called [Import to spreadsheet](#import-to-spreadsheet).
+<p align="center">[[/images/Datalogs-folder-circled.png|Datalogs-folder-circled]]
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
+Right-click on a log file, and choose "Download".  Navigate to your target folder on the laptop, and **change the file extension from `.txt` to `.csv`**.  This change allows the file to be automatically recognized and imported by spreadsheet programs.
 
-## Optional: connect with adb
+The downloaded CSV filename may appear at the bottom of the browser window (green oval in above image).  Double-click or Open the file; it will automatically open in the laptop's default spreadsheet software, e.g. Microsoft Excel, if installed.  Or right-click and choose "Show in folder", to open its location in Windows Explorer.
 
-It's possible to connect the RC device wirelessly to a laptop (or desktop with Wi-Fi).  The RC device must allow **USB debugging**, which can be turned on in Developer Settings.  Control Hubs allow this by default.
-
-Also, the laptop must have **Android Debug Bridge** or "adb" installed.  Installing adb is described many places online, and in the FTC wiki at [this page](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Managing-a-Control-Hub#connecting-to-the-control-hub-using-wireless-adb).
-
-On the laptop, click the Windows 7 or Windows 10 icon at bottom left corner.  In its search bar, type `cmd` to open the Windows **Command Prompt** window.
-
-To test whether adb is already installed, type `adb devices`.  An error message will appear if adb is not installed; otherwise a list of devices may appear (OK if blank, for now).
-
-To connect a **Control Hub**, type `adb connect 192.168.43.1:5555` at the command prompt, and wait for acknowledgement.
-
-Connecting an **RC phone** via adb can be done in two ways: with Wi-Fi Direct, or with standard Wi-Fi.
-
-- For both methods, plug RC phone into laptop with USB cable; optional to set file transfer (MTP) mode.  If a pop-up appears, check the box to allow USB Debugging.
-
-- At the command prompt, type `adb tcpip 5555`.  Wait for message "restarting in TCP mode port: 5555".  Optional to confirm wired connection with `adb devices`.  Unplug the USB cable.  
-
-- **Wi-Fi Direct method:** open the FTC RC app.  Connect the laptop's Wi-Fi to the RC phone's network, as usual for Blocks/OnBot Java programming.  At the command prompt, type `adb connect 192.168.49.1:5555`; receive confirmation.
-
-- **Standard Wi-Fi method:** with laptop and phone on the same standard Wi-Fi network, Airplane Mode off, get (from Settings) the phone's IP address (e.g. 192.168.1.15).  Type `adb connect 192.168.1.15:5555`, using the phone's actual IP address; receive confirmation.
-
-- For both methods, optional to confirm wireless connection with `adb devices`.
-
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
-
-## Optional: wireless transfer with adb
-
-With adb in place, copying a file from the connected device to your laptop can be done with a single "pull" command.  For example:
-
-`adb pull /sdcard/FIRST/Datalogs/myDatalog_001.csv C:\Users\Chris\Documents`
-
-The 'source' field is the datalog **filename** on the RC device.  The 'target' field is the desired destination **folder** on your laptop.  
-
-And yes, it is really that easy.  (There's also a "push" command.)
-
-Some notes:
-
-- Uppercase/lowercase is optional, but pay attention to forward- and back-slashes.
-
-- Datalog files with the same name will be overwritten in the target folder.  Use the sample OpMode's `datalogFilename` variable to uniquely name each CSV file.
-
-- If a folder or file name contains a space (blank character), enclose the entire pathname in double-quotes.  For example, "C:\Users\Public\My Documents".
-
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
-
-## Optional: wireless transfer with Android Studio
-
-You could transfer the datalog file with Android Studio, used here for its file manager, not for programming.  These steps are not as fast as "adb pull", but the file manager allows you to see and navigate the source and target folders.
-
-With the Control Hub or RC phone connected via adb, open Android Studio (any project) and click ["Device Explorer"](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-01-marked.png) at right edge.  
-
-In Device Explorer, navigate to the device folder [FIRST/Datalogs](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-02-marked.png).
-
-Right-click the log file, choose ["Save As..."](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-03-marked.png).  At the next window, navigate to the [laptop target folder](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-04-marked.png), click OK.
-
-This [copies the log file](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-05-marked.png) to the laptop target folder, confirmed with [Windows Explorer](https://raw.githubusercontent.com/wiki/WestsideRobotics/FTC-Datalogging/images/AS-06-marked.png).
-
-To **refresh** the directory listing, re-select the RC device from the top pull-down menu, just below the heading "Device File Explorer".
+If the sample Java class "Datalogger" was modified to store the log files elsewhere, they can be transferred using instructions from a separate article called [RC File Transfer](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/RC-File-Transfer).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
