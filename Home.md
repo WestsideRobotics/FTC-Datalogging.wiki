@@ -125,7 +125,7 @@ public void addField(char c) {
 }
 ```
 
-Checking the line length (before inserting a comma) is not needed when a default timestamp (and its comma) will be inserted before all data, as in the current example.  The check is kept in case the default timestamp is removed.
+Checking the line length (before inserting a comma) is not needed when a default timestamp (and its comma) will be inserted before all data, as in the current example.  The check is here in case the default timestamp is removed.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -174,7 +174,7 @@ public void addField(double d) {
 }
 ```
 
-Note that `int` values will be processed as `long`, through Java's implicit type casting or type promotion.
+Any `int` values are processed as `long`, through Java's implicit type casting or type promotion.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -195,27 +195,43 @@ public void closeDataLogger() {
 
 The above 6 code sections are put together with their required import statements, member/variable declarations and exception handling.  This gives a complete, basic Java class posted here as [W_Datalogger_v01.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_Datalogger_v01.java).
 
-Connect your programming laptop to a Control Hub, or to an RC phone with Expansion Hub.  The robot's active Configuration must include the built-in IMU, with its default name "imu".  (This should already be present.)
+This example class also includes other minor features, omitted above for clarity.
+
+- second default column: time **between** data readings, to avoid later calculating "delta" between timestamps 
+
+- `resetTime()` method to allow reset of main timer (first column)
+
+- `firstLine()` method to close the first line containing only column labels
+
+- `private` classes to meet Java programming guidelines for encapsulation
+
+- `finalize()` method for Java garbage collection and improved exception handling
+
+To **create this Java file**, connect your programming laptop to a Control Hub, or to an RC phone with Expansion Hub.  The robot's active Configuration must include the built-in IMU, with its default name "imu".  (This should already be present, under I2C Sensors, Bus 0.)
 
 In OnBot Java, click the large plus-sign to create a new file named Datalogger.java.  Empty its contents, then copy-and-paste the posted Example code into that file. Click the wrench icon "Build Everything" and wait for the acknowledgement "Build Successful".
 
 Study the Java code and its comments.  Add any comments you think will help you and your teammates later.
 
-This simple class can be improved to meet Java programming guidelines for encapsulation, and to improve exception handling.  The improved version is posted here as [W_Datalogger_v02.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_Datalogger_v02.java).
+Optional to right-click and Download that Java file, to store it safely on the laptop.
 
-Another improvement is to add a second default column: the time (in milliseconds) **between** data readings.  This avoids the need to later calculate the "delta" between chronological time readings.  This version, used for spreadsheets displayed below, is posted here as [W_Datalogger_v03.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_Datalogger_v03.java).
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
+
+## FTC Blocks programming
+
+For **FTC Blocks** users, myBlocks can be created to provide Datalogger's methods, separately and/or in various combinations.  The FTC wiki contains a [tutorial on myBlocks](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Custom-FTC-Blocks-(myBlocks)).
+
+To get started, myBlocks should provide Datalogger's **instantiation** and its individual **methods** addField(), firstLine(), newLine(), resetTime() and closeDataLogger().  Use annotations with detailed comments/documentation describing how to use these myBlocks.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
 ## Writing a log file, Part 2
 
-Now we describe a **user's OpMode** that could operate the robot and log the specified data.
+Next we describe a **user's OpMode** that could operate the robot and log the specified data, using <i>methods</i> provided in the Datalogger class.
 
-For simplicity, this example uses a REV Control Hub or Expansion Hub with no connected devices (motors, servos or external sensors).  It logs data only from the **Inertial Measurement Unit (IMU)** contained in the Hub.  The key lines of code for Datalogging are described here.
+For simplicity, this example uses a REV Control Hub or Expansion Hub with no connected devices (motors, servos or external sensors).  It logs data only from the **Inertial Measurement Unit (IMU)** contained in the Hub.  The OpMode's key sections of code are described below.
 
-For **FTC Blocks** users, myBlocks can be created with the following Java code sections, in various arrangements.  The FTC wiki contains a [tutorial on myBlocks](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Custom-FTC-Blocks-(myBlocks)).
-
-At a minimum, myBlocks should be provided for the Datalogger **instantiation** and its **methods** addField(), newLine() and closeDataLogger().  Use annotations with detailed comments/documentation describing how to use these myBlocks.
+Testing this OpMode can be done by simply rotating the Hub by hand, then looking at the **line graph** of the heading angle.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -228,7 +244,7 @@ String datalogFilename = "myDatalog_001";   // modify name for each run
 imuDL = new Datalogger(datalogFilename);
 ```
 
-Edit the logfile name for each run.  A repeated name will over-write the previous datalog.
+Edit the logfile name (in quotes) for each run.  A repeated name will over-write the previous datalog.  Optional to Rename the saved file **after** each run.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -240,8 +256,10 @@ In this example, we gather only the **Z-angle** or "heading" from the IMU.  We a
 // Name the fields (column labels) generated by this OpMode.
 imuDL.addField("Count");
 imuDL.addField("IMU Heading Angle");
-imuDL.newLine();                        // end first line (row)
+imuDL.firstLine();                   // end first line (row)
 ```
+
+The `firstLine()` method is the same as `newLine()`, without adding a timestamp.  It's not described above, for clarity.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -287,15 +305,16 @@ These optional telemetry commands send data only to the Driver Station (DS) scre
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
-### Looping for time
+### Optional: loop for time
 
-Instead of looping 'forever', you could collect data for a specific amount of time by using a **custom timer** for the `while()` loop.
+Instead of looping 'forever', you could collect data for a specific amount of time by using a **custom timer**.
 
 In a linear OpMode, the corresponding Java code can look like this:
 
 ```java
-// Put these 2 lines before waitForStart().
-ElapsedTime logTimer = new ElapsedTime(ElapsedTime.Resolution.SECONDS);
+// Put these 3 lines before waitForStart().
+ElapsedTime logTimer;
+logTimer = new ElapsedTime(ElapsedTime.Resolution.SECONDS);
 double logDuration = 5;	   // time limit in seconds
 
 logTimer.reset();	   // put this immediately before the while() loop
@@ -322,9 +341,18 @@ imuDL.closeDataLogger();            // close Datalogger when finished
 
 ### Full OpMode
 
-Putting these pieces together, with the required import statements and member/variable declarations, gives the complete, basic Java OpMode posted here as [W_DL_OpMode_IMU_v01.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_DL_OpMode_IMU_v01.java).
+Putting these pieces together, with the required import statements and member/variable declarations, gives the complete, basic Java OpMode posted here as [W_DL_OpMode_IMU_v05.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_DL_OpMode_IMU_v05.java).
 
-In OnBot Java, click the large plus-sign to create a new Autonomous OpMode named DL_OpMode_IMU_v01.java or your own preferred filename.  Empty its contents, then copy-and-paste the posted Java code into your OpMode file. Click the wrench icon "Build Everything" and wait for the acknowledgement "Build Successful".
+This example OpMode does **not** include two optional features mentioned above:
+
+- "loop for time", to collect data for a specific number of seconds 
+
+- `resetTime()` method, to start the main timer again from zero
+
+For these and other features you may create, add them to the OpMode after basic tests are working well.
+
+
+To **create this OpMode** in OnBot Java, click the large plus-sign to create a new Autonomous OpMode named DL_OpMode_IMU_v01.java or your own preferred filename.  Empty its contents, then copy-and-paste the posted Java code into your OpMode file. Click the wrench icon "Build Everything" and wait for the acknowledgement "Build Successful".
 
 Study the Java code and its comments.  Add any comments you think will help you and your teammates later.
 
