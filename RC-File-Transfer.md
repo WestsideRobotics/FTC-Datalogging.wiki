@@ -1,8 +1,6 @@
 
 ## Introduction
 
-1-5-2022    FIRST DRAFT 
-
 This basic tutorial shows some ways to transfer files from the FTC Robot Controller (Control Hub or RC phone) to a desktop or laptop computer.
 
 It does not cover USB thumb drives, or direct download with connected software such as FTC Blocks or OnBot Java.
@@ -92,6 +90,16 @@ To **refresh** the directory listing, re-select the RC device from the top pull-
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
 ## Summary
+
+This basic tutorial showed some ways to transfer files from the FTC Robot Controller (Control Hub or RC phone) to a desktop or laptop computer.
+
+This article did **not** cover:
+
+- portable USB flash drives (thumb drives)
+
+- direct download with connected software such as FTC Blocks or OnBot Java
+
+- methods that require installing third-party apps to the RC device, and in some cases also installing software to the laptop.  Some examples are described [here](https://geeknizer.com/transfer-files-between-pc-and-android/) and [here](https://appuals.com/5-methods-to-wirelessly-transfer-files-from-android-to-pc-no-usb/).
 
 You are encouraged to submit and describe other file transfer methods that worked for you.
 
