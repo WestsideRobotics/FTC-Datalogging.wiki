@@ -57,14 +57,14 @@ A Java constructor runs once, when the class is set up or **instantiated** in th
 public Datalogger (String fileName) {
 
      // Build the path with the filename provided by the calling OpMode.
-     String directoryPath    = "/sdcard/FIRST/Datalogs";
-     String filePath         = directoryPath + "/" + fileName + ".csv";
+     String directoryPath    = "/sdcard/FIRST/java/src/Datalogs";
+     String filePath         = directoryPath + "/" + fileName + ".txt";
    
-     new File(directoryPath).mkdir();  // create the directory if needed
+     new File(directoryPath).mkdir();  // create Datalogs folder if needed
    
-      // Set up the file and first line (will contain column headings).
+      // Set up the file writer and line buffer.
       writer = new FileWriter(filePath);
-      lineBuffer = new StringBuffer(128);
+      lineBuffer = new StringBuffer(128);         // initial length 128
       timeBase = System.currentTimeMillis();
       addField("Time");                // first/default column heading
 
