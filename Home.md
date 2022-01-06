@@ -90,9 +90,10 @@ public void newLine(){
      // Update and log the default first column (time of reading).
      milliTime   = System.currentTimeMillis();
 
-     // Divide milliseconds by 1,000 to log seconds, in field named Time.
-     // The math expression has Java type "long", hence the 1000.0 decimal.
+     // Divide milliseconds by 1,000 to log seconds, in field named "Time".
      addField(String.format("%.3f",(milliTime - timeBase) / 1000.0));
+
+     // The 1000.0 decimal avoids a type error; the expression's variables are 'long'.
 
 }    // end newLine() method
 ```
@@ -124,13 +125,15 @@ public void addField(char c) {
 }
 ```
 
+Checking the line length (before inserting a comma) is not needed when a default timestamp (and its comma) will be inserted before all data, as in the current example.  The check is kept in case the default timestamp is removed.
+
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
 ### AddField method, for Booleans
 
 Each non-text data type needs its own method to accept the data, and convert it into Java type `String` or `char`.  That method, in turn, uses one of the above text-only methods to **append the field** to the end of the current line.
 
-Here is the method to accept Boolean (true/false) data.
+Here is the method to process Boolean (true/false) data.
 
 ```java
 // The following (overloaded) method converts Boolean to text 
