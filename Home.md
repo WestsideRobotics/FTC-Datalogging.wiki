@@ -358,7 +358,7 @@ The test is done!  At this point there should be a new log file on the RC device
 
 ## Transfer log file
 
-After being closed (by the OpMode), the log file can be downloaded or copied from the RC phone or Control Hub.
+After being closed (by the OpMode), the log file can be downloaded or copied from the RC phone or Control Hub to your laptop.
 
 The sample Java class "Datalogger" stores log files in the folder `/sdcard/FIRST/java/src/Datalogs`.  This makes Datalogs and its log files **appear in the OnBot Java screen**, at the left side.
 
@@ -366,7 +366,7 @@ The sample Java class "Datalogger" stores log files in the folder `/sdcard/FIRST
 
 <p align="center">[[/images/Datalogs-folder-circled.png|Datalogs-folder-circled]]
 
-Right-click on a log file, and choose "Download".  Navigate to your target folder on the laptop, and **change the file extension from `.txt` to `.csv`**.  This change allows the file to be automatically recognized and imported by spreadsheet programs.
+Right-click on a log file, and choose "Download".  **During the download dialog**, navigate to your target folder on the laptop, and **change the file extension from `.txt` to `.csv`**.  This change allows the file to be automatically recognized and imported by spreadsheet programs.
 
 The downloaded CSV filename may appear at the bottom of the browser window (green oval in above image).  Double-click or Open the file; it will automatically open in the laptop's default spreadsheet software, e.g. Microsoft Excel, if installed.  Or right-click and choose "Show in folder", to open its location in Windows Explorer.
 
