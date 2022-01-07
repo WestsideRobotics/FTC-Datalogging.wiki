@@ -15,6 +15,8 @@ A similar feature has long been available in the Education version of LEGO Minds
 
 Advanced FTC teams sometimes develop custom data solutions with Android Studio.  This tutorial aims to make basic Datalogging available to less experienced teams using **OnBot Java** and **FTC Blocks**.  It may also inspire a development effort to incorporate broader Datalogging capability into the FTC SDK.
 
+A demonstration video is [here](https://www.youtube.com/watch?v=CyF00rW5Ydc).
+
 ## Data Sources
 
 An FTC robot can generate data from many sources:
@@ -395,6 +397,11 @@ Touch INIT, wait for acknowledgement (ready for Start).
 After touching the Start button, **slowly rotate** the Control Hub or Expansion Hub counter-clockwise (to the left), by hand.  When it has rotated about 90 degrees, touch the Stop button on the DS device.
 
 The test is done!  At this point there should be a new log file on the RC device, in the folder `/sdcard/FIRST/java/src/Datalogs`.  You can see it listed in OnBot Java by refreshing the Chrome browser.
+
+<br>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/CyF00rW5Ydc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+<br>Some caveats:
 
 - Run only as long as needed.  At some point the RC device could "time out" and crash, possibly failing to close the datalog.
 
