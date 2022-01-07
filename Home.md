@@ -201,7 +201,7 @@ This example class also includes other minor features, omitted above for clarity
 
 - second default column: time **between** data readings, to avoid later calculating "delta" between timestamps 
 
-- `resetTime()` method to allow optional reset of main timer (first column)
+- `resetTime()` method to allow optional reset of main timer (first 2 columns)
 
 - `firstLine()` method to close the first line containing only column labels
 
