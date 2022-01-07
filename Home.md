@@ -8,6 +8,9 @@
 
 <br>This basic tutorial shows how to **store live robot data** in a dedicated log file on the RC device, ready for **spreadsheet** evaluation and charting.
 
+<br>
+<p align="center">[[/images/hub-and-chart.png|hub-and-chart]]
+
 A similar feature has long been available in the Education version of LEGO Mindstorms software, used by FIRST LEGO League teams.
 
 Advanced FTC teams sometimes develop custom data solutions with Android Studio.  This tutorial aims to make basic Datalogging available to less experienced teams using **OnBot Java** and **FTC Blocks**.  It may also inspire a development effort to incorporate broader Datalogging capability into the FTC SDK.
@@ -36,6 +39,9 @@ Data can accumulate and change rapidly, often too fast for detailed evaluation f
 - Write the data to a file, during the OpMode
 - Download the completed log file to a computer
 - Import and evaluate the data in a spreadsheet
+
+<br>
+<p align="center">[[/images/Datalogs-folder-circled.png|Datalogs-folder-circled]]
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
