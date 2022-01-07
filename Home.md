@@ -398,11 +398,6 @@ After touching the Start button, **slowly rotate** the Control Hub or Expansion 
 
 The test is done!  At this point there should be a new log file on the RC device, in the folder `/sdcard/FIRST/java/src/Datalogs`.  You can see it listed in OnBot Java by refreshing the Chrome browser.
 
-<br>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/CyF00rW5Ydc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-
-<br>Some caveats:
-
 - Run only as long as needed.  At some point the RC device could "time out" and crash, possibly failing to close the datalog.
 
 - Do not run the OpMode while the RC device is connected via USB cable (in file transfer or MTP mode) to a Windows laptop.  The datalog file will be created, but no data will be logged to the file.
@@ -492,6 +487,13 @@ Google Sheets offers many more data evaluation features, beyond the scope of thi
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
 ## Summary
+
+<p align="center">
+      <a href="https://www.youtube.com/watch?v=CyF00rW5Ydc">
+         <img src="https://img.youtube.com/vi/CyF00rW5Ydc/0.jpg" style="width:100%;">
+      </a>
+<br><i><b>Datalogging demonstration on YouTube</b></i>
+</p>
 
 **After** your basic tests are working well, consider adding some optional features mentioned above.  Name your new files with version numbers, using OnBot Java's right-click commands Copy, Paste and Rename.
 
