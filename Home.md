@@ -1,10 +1,12 @@
 
 ## Introduction
 
-1-3-2022  second draft - in process
-<br>12-29-2021  FIRST DRAFT 
+<i>
+<br>1-6-2022  second draft - with OBJ folder & download
+<br>12-29-2021  first draft
+</i>
 
-This basic tutorial shows how to **store live robot data** in a dedicated log file on the RC device, ready for **spreadsheet** evaluation and charting.
+<br>This basic tutorial shows how to **store live robot data** in a dedicated log file on the RC device, ready for **spreadsheet** evaluation and charting.
 
 A similar feature has long been available in the Education version of LEGO Mindstorms software, used by FIRST LEGO League teams.
 
@@ -32,7 +34,7 @@ Data can accumulate and change rapidly, often too fast for detailed evaluation f
 
 **Spreadsheets and graphing** are common tools for evaluating data.  This tutorial describes three steps:
 - Write the data to a file, during the OpMode
-- Transfer the completed log file to a computer
+- Download the completed log file to a computer
 - Import and evaluate the data in a spreadsheet
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
@@ -193,13 +195,13 @@ public void closeDataLogger() {
 
 ### Full Datalogger class
 
-The above 6 code sections are put together with their required import statements, member/variable declarations and exception handling.  This gives a complete, basic Java class posted here as [W_Datalogger_v01.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_Datalogger_v01.java).
+The above 6 code sections are put together with their required import statements, member/variable declarations and exception handling.  This gives a complete, basic Java class posted here as [W_Datalogger_v05.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_Datalogger_v05.java).
 
 This example class also includes other minor features, omitted above for clarity.
 
 - second default column: time **between** data readings, to avoid later calculating "delta" between timestamps 
 
-- `resetTime()` method to allow reset of main timer (first column)
+- `resetTime()` method to allow optional reset of main timer (first column)
 
 - `firstLine()` method to close the first line containing only column labels
 
@@ -217,7 +219,7 @@ Optional to right-click and Download that Java file, to store it safely on the l
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
-## FTC Blocks programming
+### FTC Blocks programming
 
 For **FTC Blocks** users, myBlocks can be created to provide Datalogger's methods, separately and/or in various combinations.  The FTC wiki contains a [tutorial on myBlocks](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Custom-FTC-Blocks-(myBlocks)).
 
@@ -343,29 +345,33 @@ imuDL.closeDataLogger();            // close Datalogger when finished
 
 Putting these pieces together, with the required import statements and member/variable declarations, gives the complete, basic Java OpMode posted here as [W_DL_OpMode_IMU_v05.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_DL_OpMode_IMU_v05.java).
 
+This example OpMode includes two minor features, omitted above for clarity.
+
+- a [custom timer](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Timers-in-FTC-Blocks) is used to log data on a **regular interval**, rather than 'as fast as the main loop can cycle'
+
+- added telemetry of IMU status codes
+
+To **create this OpMode** in OnBot Java, click the large plus-sign to create a new Autonomous OpMode named DL_OpMode_IMU_v01.java or your own preferred filename.  Empty its contents, then copy-and-paste the posted Java code into your OpMode file. 
+
+Edit the `W_Datalogger_v05` class name to agree with your saved name.  This must be done in two places:
+
+```java
+W_Datalogger_v05 imuDL;      // edit name to Datalogger, or the name you used
+    
+// Instantiate Datalogger class.  Edit name as needed.
+imuDL = new W_Datalogger_v05(datalogFilename);
+```        
+Also edit the `@Autonomous` annotation, for the name and group you prefer to see on the Driver Station dropdown list of OpModes.
+
+Click the wrench icon "Build Everything" and wait for the acknowledgement "Build Successful".
+
+Study the Java code and its comments.  Add any comments you think will help you and your teammates later.  "Build" again after any changes.
+
 This example OpMode does **not** include two optional features mentioned above:
 
 - "loop for time", to collect data for a specific number of seconds 
 
-- `resetTime()` method, to start the main timer again from zero
-
-For these and other features you may create, add them to the OpMode after basic tests are working well.
-
-
-To **create this OpMode** in OnBot Java, click the large plus-sign to create a new Autonomous OpMode named DL_OpMode_IMU_v01.java or your own preferred filename.  Empty its contents, then copy-and-paste the posted Java code into your OpMode file. Click the wrench icon "Build Everything" and wait for the acknowledgement "Build Successful".
-
-Study the Java code and its comments.  Add any comments you think will help you and your teammates later.
-
-If you copied all three versions of the Datalogger class, select the desired version in two places:
-
-```java
-W_Datalogger_v01 imuDL;             // can update to v02 or v03
-    
-// Instantiate Datalogger class.  Can update to v02 or v03.
-imuDL = new W_Datalogger_v01(datalogFilename);
-```        
-
-A slightly improved version uses a timer to log data on a **regular interval**, rather than 'as fast as the main loop can cycle'.  It also adds some IMU status telemetry.  This version, used for spreadsheets displayed below, is posted here as [W_DL_OpMode_IMU_v02_timed.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/W_DL_OpMode_IMU_v02_timed.java).
+- call to `resetTime()` method is commented out; it can restart the main timer (columns 1 & 2)
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -377,7 +383,7 @@ Touch INIT, wait for acknowledgement (ready for Start).
 
 After touching the Start button, **slowly rotate** the Control Hub or Expansion Hub counter-clockwise (to the left), by hand.  When it has rotated about 90 degrees, touch the Stop button on the DS device.
 
-The test is done!  At this point there should be a new log file on the RC device, in the folder `/sdcard/FIRST/java/src/Datalogs`.
+The test is done!  At this point there should be a new log file on the RC device, in the folder `/sdcard/FIRST/java/src/Datalogs`.  You can see it listed in OnBot Java by refreshing the Chrome browser.
 
 - Run only as long as needed.  At some point the RC device could "time out" and crash, possibly failing to close the datalog.
 
@@ -387,7 +393,7 @@ The test is done!  At this point there should be a new log file on the RC device
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
-## Transfer log file
+## Download log file
 
 After being closed (by the OpMode), the log file can be downloaded or copied from the RC phone or Control Hub to your laptop.
 
@@ -469,7 +475,11 @@ Google Sheets offers many more data evaluation features, beyond the scope of thi
 
 ## Summary
 
-Teams using FTC Blocks and OnBot Java can use Datalogging to solve problems and improve robot performance.  Teams using Android Studio can use all the same Java code described above.
+**After** your basic tests are working well, consider adding some optional features mentioned above.  Name your new files with version numbers, using OnBot Java's right-click commands Copy, Paste and Rename.
+
+Then continue customizing the OpMode for your needs.  Work step-by-step, adding one feature at a time.
+
+Teams using **FTC Blocks** and **OnBot Java** can use Datalogging to solve problems and improve robot performance.  Teams using **Android Studio** can use all the same Java code described above.
 
 FTC students will benefit from this valuable skill, widely used in professional fields such as engineering, scientific research, medicine, social media and marketing, business management, and many more.
 
