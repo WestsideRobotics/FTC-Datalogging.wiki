@@ -6,7 +6,7 @@
 <br>12-29-2021  first draft
 </i>
 
-<br>This basic tutorial shows how to **store live robot data** in a dedicated log file on the RC device, ready for **spreadsheet** evaluation and charting.
+<br>This basic tutorial shows how to **store live robot data** in a dedicated log file on the RC device, and download to a computer for **spreadsheet** evaluation and charting.
 
 <br>
 <p align="center">[[/images/hub-and-chart.png|hub-and-chart]]
@@ -53,7 +53,7 @@ Creating such a 'utility' class allows each OpMode to use simple commands, or <i
 
 Ultimately the log file will contain multiple lines of text, where each line is a set of Comma Separated Values (CSV).  To build this file, the OpMode uses one Datalogger method to append, or add, each data value to a single line of text.  The OpMode uses another method to write that line to the log file, with an automatically included timestamp. This process is repeated to build up a record over time, then the OpMode uses a final method to close the datalog.
 
-The Datalogger class' key lines of code are described here in six sections.
+The Datalogger class' **key lines of code** are described here in six sections.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
@@ -237,9 +237,14 @@ To get started, myBlocks should provide Datalogger's **instantiation** and its i
 
 Next we describe a **user's OpMode** that could operate the robot and log the specified data, using <i>methods</i> provided in the Datalogger class.
 
-For simplicity, this example uses a REV Control Hub or Expansion Hub with no connected devices (motors, servos or external sensors).  It logs data only from the **Inertial Measurement Unit (IMU)** contained in the Hub.  The OpMode's key sections of code are described below.
+For simplicity, this example uses a REV Control Hub or Expansion Hub with no connected devices (motors, servos or external sensors).  It logs data only from the **Inertial Measurement Unit (IMU)** contained in the Hub.
 
 Testing this OpMode can be done by simply rotating the Hub by hand, then looking at the **line graph** of the heading angle.
+
+<br>
+<p align="center">[[/images/hub-and-chart.png|hub-and-chart]]
+
+The OpMode's **key lines of code** are described here in seven sections.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Datalogging/wiki#introduction]]</i><p>
 
