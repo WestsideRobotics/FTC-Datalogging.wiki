@@ -23,7 +23,7 @@ Two Java files are provided here:
 
 This tutorial shows how to run ConceptDatalogger "as is".  Part 2 of this series shows how to customize the sample OpMode, to collect other robot data.
 
-[<p align="right"><i>Return to Top</i>](#FTC-Datalogging)<p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ## Robot Preparation
 
