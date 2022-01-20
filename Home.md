@@ -52,13 +52,13 @@ The IMU is a physical sensor defined in the HardwareMap, just like other sensors
 ## Software Setup
 
 
-Here are two ways to store the two provided files on the Control Hub or RC phone, and appearing in OnBot Java.
+Here are two ways to store the two provided files on the Control Hub or RC phone, to appear in OnBot Java.
 
 **Recommended**  Connect the laptop to the robot via Wi-Fi, as usual.  In the Chrome browser, open OnBot Java.  Click the large plus-sign to create a new file named Datalogger.java.  Empty its contents, then copy-and-paste the following code into that file: [Datalogger.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/Datalogger.java).
 
 - Do the same steps for a new file named ConceptDatalogger.java, available here: [ConceptDatalogger.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/ConceptDatalogger.java).
 
-**Alternate**  In a plain text editor (a good choice is [Notepad++](https://notepad-plus-plus.org/downloads/), open a New file.  Copy-and-paste the the code from [Datalogger.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/Datalogger.java) into that file, then Save it to your computer as Datalogger.java.
+**Alternate**  In a plain text editor (a good choice is [Notepad++](https://notepad-plus-plus.org/downloads/)), open a New file.  Copy-and-paste the the code from [Datalogger.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/Datalogger.java) into that file, then Save it to your laptop as Datalogger.java.
 
 - Do the same steps for a new file named [ConceptDatalogger.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/ConceptDatalogger.java); save as ConceptDatalogger.java.
 
