@@ -33,7 +33,9 @@ This tutorial shows how to run ConceptDatalogger "as is".  Part 2 of this series
 
 2. On a paired Driver Station device or the RC phone, open Configure Robot and verify that the **active configuration** contains "imu" on the Hub's I2C Bus 0.  It's normally there by default.  Any other hardware (motors, servos, sensors) may be present and configured, but are not used in this example.
 
-That's it; the sample OpMode needs only this simple 'robot'.  The data to be logged and charted will be generated from 4 sources:
+That's it; the sample OpMode needs only this simple 'robot'.  If your Hub is already mounted on a complete robot -- leave it there!
+
+The data to be logged and charted will be generated from 4 sources:
 
 - Inertial Measurement Unit (IMU) built into the Hub
 
@@ -78,7 +80,9 @@ After completing one of the above methods, both files appear in OnBot Java and a
 
 3. When ready, touch the START arrow, then begin physically moving the Hub by hand.  
 
-- Without disturbing its power or USB connections, carefully rotate the Hub clockwise or counter-clockwise, and tilt the Hub left-to-right, and top-to-bottom.  
+- Without disturbing its power or USB connections, carefully rotate the Hub clockwise or counter-clockwise, and tilt the Hub left-to-right, and top-to-bottom.
+
+- If your Hub is mounted on a complete robot, carefully rotate and tilt the entire robot.
 
 - Observe the live telemetry of IMU rotation angles on the DS screen.  Do this for 5-10 seconds, then touch the STOP square on the DS screen.
 
@@ -181,7 +185,7 @@ Now re-run the OpMode:
 
 - Pause for initialization to complete, then touch Start.  
 
-- Manually move the Hub for 5-10 seconds, then touch Stop.
+- Manually move the Hub (or full robot) for 5-10 seconds, then touch Stop.
 
 Now download and chart the new datalog:
 
