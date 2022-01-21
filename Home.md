@@ -130,7 +130,7 @@ The file will open in Excel, showing the 7 columns and many rows of data.  Click
 <br>
 <p align="center">[[/images/040-Excel-1-marked.png|040-Excel-1-marked]]
  
-Click the top menu item "Insert", circled above in yellow. Then click on the icon for charts (see green arrow). Then click the basic 2-D Line style, circled in yellow.
+Click the top menu item "Insert", circled above in yellow. Then click on the icon for charts (see green arrow). Then click the basic 2-D Line style, circled in blue.
 
 This will insert a simple line graph of the selected data, as shown below.
 
