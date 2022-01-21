@@ -128,7 +128,7 @@ On the laptop, double-click the CSV filename to automatically open it in the **d
 The file will open in Excel, showing the 7 columns and many rows of data.  Click on any **column heading** (the letter, not the label) to select its data for charting.   While pressing `SHIFT`, click to select multiple columns (e.g. D - E - F).
 
 <br>
-<p align="center">[[/images/040-Excel-1-circles.png|040-Excel-1-circles]]
+<p align="center">[[/images/040-Excel-1-marked.png|040-Excel-1-marked]]
  
 Click the top menu item "Insert", circled above in yellow. Then click on the icon for charts (see green arrow). Then click the basic 2-D Line style, circled in yellow.
 
