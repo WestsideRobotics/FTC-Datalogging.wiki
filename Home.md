@@ -1,6 +1,6 @@
 
 ## Introduction
-This tutorial shows how to use a handy new FTC Datalogging tool: run a sample OpMode and chart its data.
+This **Part 1** tutorial shows how to use a handy new FTC Datalogging tool: run a sample OpMode and chart its data.
 
 <i>1-19-2022  First draft, complete re-write as Part 1</i>
 
@@ -51,18 +51,28 @@ The IMU is a physical sensor defined in the HardwareMap, just like other sensors
 
 ## Software Setup
 
+Use **one** of the following ways to transfer the two provided files to the Control Hub or RC phone, to appear in OnBot Java.
 
-Here are two ways to store the two provided files on the Control Hub or RC phone, to appear in OnBot Java.
+For all 3 methods, first connect the laptop to the internet, and open this link in a new browser tab:  [Datalogger.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/Datalogger.java).
 
-**Recommended**  Connect the laptop to the robot via Wi-Fi, as usual.  In the Chrome browser, open OnBot Java.  Click the large plus-sign to create a new file named Datalogger.java.  Empty its contents, then copy-and-paste the following code into that file: [Datalogger.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/Datalogger.java).
+**Method 1**
+<br>Click the `Raw` button at the right side, to open a page with raw text.  Right-click anywhere and choose "Save as...".   Change the "Save as type" from "Text Document" to "All Files".  Navigate to the laptop's Downloads folder, then click the `Save` button.
 
-- Do the same steps for a new file named ConceptDatalogger.java, available here: [ConceptDatalogger.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/ConceptDatalogger.java).
+- Next, do the same steps for this file [ConceptDatalogger.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/ConceptDatalogger.java).
 
-**Alternate**  In a plain text editor (a good choice is [Notepad++](https://notepad-plus-plus.org/downloads/)), open a New file.  Copy-and-paste the the code from [Datalogger.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/Datalogger.java) into that file, then Save it to your laptop as Datalogger.java.
+- Now connect the laptop to the robot via Wi-Fi, as usual.  In the Chrome browser, open OnBot Java.  Click the Upload Files icon (green circle, below), to upload both Java files to the OBJ 'teamcode' folder (yellow oval, below).
 
-- Do the same steps for a new file named [ConceptDatalogger.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/ConceptDatalogger.java); save as ConceptDatalogger.java.
+**Method 2**
+<br>Click the icon for "Copy raw contents", located to the right of `Raw` and `Blame`.  In a plain text editor (a good choice is [Notepad++](https://notepad-plus-plus.org/downloads/)), open a New file.  Paste the clipboard's stored code into that file, and save as **Datalogger.java** in the laptop's Downloads folder.
 
-- Connect the laptop to the robot via Wi-Fi, as usual.  In the Chrome browser, open OnBot Java.  Click the Upload Files icon (green circle, below), to upload both Java files to the OBJ 'teamcode' folder (yellow oval, below).
+- Next, do the same steps for this file [ConceptDatalogger.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/ConceptDatalogger.java); save as ConceptDatalogger.java.
+
+- Now connect the laptop to the robot via Wi-Fi, as usual.  In the Chrome browser, open OnBot Java.  Click the Upload Files icon (green circle, below), to upload both Java files to the OBJ 'teamcode' folder (yellow oval, below).
+
+**Method 3**
+<br>Click the icon for "Copy raw contents", located to the right of `Raw` and `Blame`.   Now connect the laptop to the robot via Wi-Fi, as usual.  In the Chrome browser, open OnBot Java.  Click the large plus-sign to create a new file named **Datalogger.java**.  Empty/delete all its contents, then right-click and Paste the clipboard's stored code into that file.
+
+- Next, connect the laptop again to the internet.  Do the same steps for this file [ConceptDatalogger.java](https://github.com/WestsideRobotics/FTC-Datalogging/blob/main/Examples/ConceptDatalogger.java); name the new OBJ file ConceptDatalogger.java.
 
 <br>
 <p align="center">[[/images/020-upload-circles.png|020-upload-circles]]
@@ -96,7 +106,9 @@ After completing one of the above methods, both files appear in OnBot Java and a
 
 Right-click on "datalog_01.txt" and choose Download -- then **pause** to read the next step.
 
-During the download dialog,  **change the file extension from `.txt` to `.csv`**.  This change allows the file to be automatically recognized and imported by spreadsheet programs.  Navigate to the target folder on the laptop, and click "Save".
+During the download dialog,  **change the file extension from `.txt` to `.csv`**.  (If needed, change the "Save as type" from "Text Document" to "All Files".)  This change allows the file to be automatically recognized and imported by spreadsheet programs.  Navigate to the target folder on the laptop, and click "Save".
+
+Alternate: Rename the file in OnBot Java, changing `.txt` to `.csv`, then Download.  Then Rename back to `.txt` (to allow Build Everything, and to preview the data on-screen).
 
 <br>
 <p align="center">[[/images/030-download-circles.png|030-download-circles]]
