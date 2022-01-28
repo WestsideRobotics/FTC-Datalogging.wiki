@@ -88,7 +88,7 @@ Connecting an **RC phone** via adb can be done in two ways: with Wi-Fi Direct, o
 
 [<p align="right"><i>Return to Top</i>](#introduction)<p>
 
-## Wireless transfer with adb
+## Wireless adb - File Transfer
 
 With adb in place, copying a file from the connected device to your laptop can be done with a single "pull" command.  For example:
 
@@ -148,9 +148,13 @@ You are encouraged to submit and describe other file transfer methods that worke
 
 [<p align="right"><i>Return to Top</i>](#introduction)<p>
 
-----------
+------
 
-This article is **Part 4** of a 4-part series on Datalogging.  [**Part 1**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki) shows how to run a **sample OpMode** and chart its data.  [**Part 2**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/Custom-FTC-Datalogging) shows how to **customize** the sample OpMode for logging your own robot data of interest.
+This article is **Part 4** of a 4-part series on Datalogging.
+
+[**Part 1**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki) shows how to run a **sample OpMode** and chart its data.
+
+[**Part 2**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/Custom-FTC-Datalogging) shows how to **customize** the sample OpMode for logging your own robot data of interest.
 
 Part 3 (in development) describes the inner workings of a much simpler Datalogging class. It's strictly a Java learning exercise, showing basic steps to log robot data on the RC device.
 
