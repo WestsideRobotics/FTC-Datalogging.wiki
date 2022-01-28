@@ -19,6 +19,8 @@ Many thanks to [@Windwoes](https://github.com/Windwoes) for developing this valu
 
 Start by adding some physical devices to your 'robot'.  For convenience, the sample OpMode used only internal or software data sources; the 'robot' was just a bare REV Hub.
 
+<p align="center">[[/images/testbed.png|testbed]]
+
 This tutorial will log data from 5 basic devices, one for each of the 5 REV Hub **port sections**:
 - DC Motor with encoder
 - Conventional servo (not continuous rotation servo)
