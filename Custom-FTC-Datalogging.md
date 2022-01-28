@@ -5,7 +5,7 @@ This tutorial shows how to customize the sample OpMode for FTC Datalogging.
 
 <i>1-27-2022  First draft</i>
 
-This tutorial is Part 2 of 4.  It presumes you completed [**Part 1**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki), running the sample OpMode and charting its data.
+This tutorial is **Part 2** of a 4-part series on Datalogging.  It presumes you completed [**Part 1**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki), running the sample OpMode and charting its data.
 
 Although aimed at **OnBot Java** users, these instructions allow **Android Studio** programmers to use the same Java code.
 
@@ -316,11 +316,13 @@ You are encouraged to submit and describe other examples that worked for you.
 
 ===========
 
-This was Part 2 of a 4-part series on Datalogging.  
+This is Part 2 of a 4-part series on FTC Datalogging.  
+
+[**Part 1**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki) shows how to run a sample OpMode and chart its data.
 
 Part 3 (in development) describes the inner workings of a much simpler Datalogging class.  It's strictly a Java learning exercise, showing basic steps to log robot data on the RC device.
 
-Part 4 shows Android Studio users how to transfer datalog files from the RC device to a computer.  (This isn't needed with OnBot Java, where datalogs appear on-screen for easy Download.)
+[**Part 4**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/RC-File-Transfer) shows Android Studio users how to transfer datalog files from the RC device to a computer.  (This isn't needed with OnBot Java, where datalogs appear on-screen for easy Download.)
 
 ***
 
