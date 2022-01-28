@@ -125,7 +125,7 @@ On the laptop, double-click the CSV filename to automatically open it in the **d
 
 <i>If you will do charting on a separate computer, first transfer the "datalog_01.csv" file from the laptop to that computer.</i>
 
-The file will open in Excel, showing the 7 columns and many rows of data.  Click on any **column heading** (the letter, not the label) to select its data for charting.   While pressing `SHIFT`, click to select multiple columns (e.g. D - E - F).
+The file will open in Excel, showing the 7 columns and many rows of data.  Click on any **column heading** (the letter, not the label) to select its data for charting.   While pressing `SHIFT`, click to select a range of columns (e.g. D - E - F).  While pressing `CTRL`, click to select multiple single columns (e.g. D and F).
 
 <br>
 <p align="center">[[/images/040-Excel-1-marked.png|040-Excel-1-marked]]
@@ -168,7 +168,7 @@ For this example, the default settings are good, as shown by the yellow check-ma
 <br>
 <p align="center">[[/images/080-Sheets-03-marked.png|080-Sheets-03-marked]]
 
-The file will open in Sheets, showing the 7 columns and many rows of data.  Click on any **column heading** (the letter, not the label) to select its data for charting.   While pressing `SHIFT`, click to select multiple columns (e.g. D - E - F).
+The file will open in Sheets, showing the 7 columns and many rows of data.  Click on any **column heading** (the letter, not the label) to select its data for charting.  While pressing `SHIFT`, click to select a range of columns (e.g. D - E - F).  While pressing `CTRL`, click to select multiple single columns (e.g. D and F).
 
 As shown below, click "Insert", then "Chart". This will insert a simple line graph of the selected data, as shown below.
 
