@@ -197,7 +197,9 @@ Now re-run the OpMode:
 
 - With the Hub at rest, touch INIT.  
 
-- Pause for initialization to complete, then touch Start.  
+<!-- Hidden note: the SDK now completes imu.initialize() before continuing to the next command.  No pause is needed.  -->
+
+- When ready, touch Start.  
 
 - Manually move the Hub (or full robot) for 5-10 seconds, then touch Stop.
 
