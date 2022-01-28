@@ -11,7 +11,7 @@ Although aimed at **OnBot Java** users, these instructions allow **Android Studi
 
 Datalogging can be made available to **FTC Blocks** users, by creating myBlocks in OnBot Java.  MyBlocks are covered in a separate tutorial at the FTC Wiki [here](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Custom-FTC-Blocks-(myBlocks)).
 
-This tutorial is Part 1 of 4.  **After** running the sample OpMode and charting its data, see the end of this page for a link to Part 2: customizing the sample OpMode.
+This tutorial is **Part 1** of a 4-part series on FTC Datalogging.  **After** running the sample OpMode and charting its data, see the end of this page for a link to Part 2: customizing the sample OpMode.
 
 Many thanks to [@Windwoes](https://github.com/Windwoes) for developing this valuable tool.
 
@@ -231,8 +231,14 @@ You are encouraged to submit and describe other examples that worked for you.
 
 ========
 
-This was Part 1 of a 4-part series on Datalogging.  After running the sample OpMode a few times, you can make a new version to log other robot data of your choice.  [Part 2 shows how.]()
- 
+This is **Part 1** of a 4-part series on FTC Datalogging.  
+
+[**Part 2**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/Custom-FTC-Datalogging) shows how to customize the sample OpMode to log other robot data of your choice.
+
+Part 3 (in development) describes the inner workings of a much simpler Datalogging class.  It's strictly a Java learning exercise, showing basic steps to log robot data on the RC device.
+
+[**Part 4**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/RC-File-Transfer) shows Android Studio users how to transfer datalog files from the RC device to a computer.  (This isn't needed with OnBot Java, where datalogs appear on-screen for easy Download.)
+
 ***
 
 <i>Questions, comments and corrections to westsiderobotics@verizon.net</i>
