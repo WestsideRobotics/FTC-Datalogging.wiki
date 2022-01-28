@@ -3,11 +3,13 @@
 
 This tutorial shows how to customize the sample OpMode for FTC Datalogging.
 
+<i>1-27-2022  First draft</i>
+
+This tutorial is Part 2 of 4.  It presumes you completed [**Part 1**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki), running the sample OpMode and charting its data.
+
 Although aimed at **OnBot Java** users, these instructions allow **Android Studio** programmers to use the same Java code.
 
 Datalogging can be made available to **FTC Blocks** users, by creating myBlocks in OnBot Java.  MyBlocks are covered in a separate tutorial at the FTC Wiki [here](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Custom-FTC-Blocks-(myBlocks)).
-
-This tutorial is Part 2 of 4.  It presumes you completed [Part 1](https://github.com/WestsideRobotics/FTC-Datalogging/wiki), running the sample OpMode and charting its data.
 
 Many thanks to [@Windwoes](https://github.com/Windwoes) for developing this valuable tool.
 
@@ -291,6 +293,14 @@ This example OpMode uses a "for() loop" with loop counter "i".  This could be co
 Ultimately you could work this code into your existing Autonomous or TeleOp OpModes, or into **test versions** of those programs.  Consider a Boolean toggle that turns datalogging on or off.
 
 With each new major version, right-click and Copy, Paste and Rename, to save previous/working versions under modified filenames such as v02, v03, etc.  It's also good to right-click and Download to the laptop periodically.
+
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
+
+## Data Evaluation
+
+Excel and Google Sheets offer many more data evaluation features, beyond the scope of this tutorial. You are encouraged to learn and explore those features, ultimately providing a better understanding of robot performance. This may help you with troubleshooting, optimization and robot design.
+
+As noted far above, you may want to datalog robot inputs **and** outputs, plotting them on X and Y axes.  This may help identify cause and effect.
 
 [<p align="right"><i>Return to Top</i>](#introduction)<p>
 
