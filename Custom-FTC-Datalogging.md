@@ -304,7 +304,10 @@ As noted far above, you may want to datalog robot inputs **and** outputs, plotti
 
 Datalogging can also be used to evaluate **Vuforia** and **TensorFlow** data from a camera.  A "rogue" input or recognition might pass too quickly to observe with Driver Station telemetry, but Datalogging can display the actual events.
 
-For example, TensorFlow Object Detection (TFOD) methods provide recognition labels and bounding box locations.  Combined with the automatic timestamps, this data could help troubleshoot and optimize the Autonomous programmed decision process.  
+For example, TensorFlow Object Detection (TFOD) methods provide recognition **labels**, **confidence** values, and Bounding Box pixel **coordinates**.  Combined with the automatic timestamps, this data could help troubleshoot and optimize the Autonomous programmed decision process:
+- Was the Bounding Box suspiciously large?
+- Was the first recognition "real"?
+- Is the 10th consecutive recognition more trustworthy?
 
 [<p align="right"><i>Return to Top</i>](#introduction)<p>
 
