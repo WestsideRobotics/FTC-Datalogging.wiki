@@ -20,7 +20,16 @@ Datalogging has long been available in the Education version of LEGO Mindstorms 
 
 Advanced FTC teams sometimes develop custom data solutions with Android Studio.  This tutorial series aims to make basic Datalogging available to less experienced teams using **OnBot Java** and **FTC Blocks**.  It may also inspire a development effort to incorporate broader Datalogging capability into the FTC SDK.
 
-A demonstration video is [here](https://www.youtube.com/watch?v=CyF00rW5Ydc).
+Right-click this image to open a demonstration video in a new tab:
+
+<p align="center">
+      <a href="https://www.youtube.com/watch?v=CyF00rW5Ydc">
+         <img src="https://img.youtube.com/vi/CyF00rW5Ydc/0.jpg" style="width:100%;">
+      </a>
+<br><i><b>Datalogging demonstration on YouTube</b></i>
+</p>
+
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ## Data Sources
 
