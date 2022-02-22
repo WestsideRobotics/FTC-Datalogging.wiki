@@ -11,7 +11,7 @@ Another simple way to transfer files is with a USB thumb drive, not covered here
 
 This article is **Part 3** of a 4-part series on Datalogging.  [**Part 1**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki) shows how to run a **sample OpMode** and chart its data.  [**Part 2**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/Custom-FTC-Datalogging) shows how to **customize** the sample OpMode for logging your own robot data of interest.
 
-Part 4 (in development) describes the inner workings of a much simpler Datalogging class. It's strictly a Java learning exercise, showing basic steps to log robot data on the RC device.
+[**Part 4**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/Part-4,-Java-Learning-Exercise) describes the inner workings of a **different**, much simpler Datalogging class.  It's strictly a Java learning exercise, showing basic steps to log robot data on the RC device.  It does not require familiarity with Parts 1 and 2.
 
 [<p align="right"><i>Return to Top</i>](#introduction)<p>
 
@@ -156,7 +156,7 @@ This article is **Part 3** of a 4-part series on Datalogging.
 
 [**Part 2**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/Custom-FTC-Datalogging) shows how to **customize** the sample OpMode for logging your own robot data of interest.
 
-Part 4 (in development) describes the inner workings of a much simpler Datalogging class. It's strictly a Java learning exercise, showing basic steps to log robot data on the RC device.
+[**Part 4**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/Part-4,-Java-Learning-Exercise) describes the inner workings of a **different**, much simpler Datalogging class.  It's strictly a Java learning exercise, showing basic steps to log robot data on the RC device.  It does not require familiarity with Parts 1 and 2.
 
 ***
 
