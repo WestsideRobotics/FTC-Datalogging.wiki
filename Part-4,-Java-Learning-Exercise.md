@@ -8,7 +8,7 @@
 </i>
 
 <br><p>
-This **Part 4** describes the inner workings of a different, much simpler Datalogging class than the one used in [Part 1](https://github.com/WestsideRobotics/FTC-Datalogging/wiki) and [Part 2](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/Custom-FTC-Datalogging). 
+This **Part 4** describes the inner workings of a different, much simpler Datalogging class than the one used in [Part 1](https://github.com/WestsideRobotics/FTC-Datalogging/wiki) and [Part 2](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/Part-2,-Custom-FTC-Datalogging). 
  It's provided here strictly as a **Java learning exercise**, and **does not require** familiarity with Parts 1 and 2.
 
 Like the class in Parts 1 and 2, this one lets you **store live robot data** in a dedicated log file on the RC device, and download to a computer for **spreadsheet** evaluation and charting.
@@ -434,7 +434,7 @@ Right-click on a log file, and choose "Download".  **During the download dialog*
 
 The downloaded CSV filename may appear at the bottom of the browser window (green oval in above image).  Double-click or Open the file; it will automatically open in the laptop's default spreadsheet software, e.g. Microsoft Excel, if installed.  Or right-click and choose "Show in folder", to open its location in Windows Explorer.
 
-If the sample Java class "Datalogger" was modified to store the log files elsewhere, they can be transferred using instructions from a separate article called [RC File Transfer](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/RC-File-Transfer).
+If the sample Java class "Datalogger" was modified to store the log files elsewhere, they can be transferred using instructions from a separate article called [RC File Transfer](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/Part-3,-RC-File-Transfer).
 
 [<p align="right"><i>Return to Top</i>](#introduction)<p>
 
@@ -527,9 +527,9 @@ This is Part 4 of a 4-part series on FTC Datalogging.
 
 [**Part 1**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki) shows how to run a sample OpMode and chart its data, using a robust and versatile Datalogging class.
 
-[**Part 2**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/Custom-FTC-Datalogging) shows how to **customize** the sample OpMode for logging your own robot data of interest.
+[**Part 2**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/Part-2,-Custom-FTC-Datalogging) shows how to **customize** the sample OpMode for logging your own robot data of interest.
 
-[**Part 3**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/RC-File-Transfer) shows Android Studio users how to transfer datalog files from the RC device to a computer.  (This isn't needed with OnBot Java, where datalogs appear on-screen for easy Download.)
+[**Part 3**](https://github.com/WestsideRobotics/FTC-Datalogging/wiki/Part-3,-RC-File-Transfer) shows Android Studio users how to transfer datalog files from the RC device to a computer.  (This isn't needed with OnBot Java, where datalogs appear on-screen for easy Download.)
 
 This **Part 4** describes the inner workings of a **different**, much simpler Datalogging class.  It's strictly a Java learning exercise, showing basic steps to log robot data on the RC device.  It does not require familiarity with Parts 1 and 2.
 
