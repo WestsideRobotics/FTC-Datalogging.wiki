@@ -2,7 +2,8 @@
 ## Introduction
 This **Part 1** tutorial shows how to use a handy new FTC Datalogging tool: run a sample OpMode and chart its data.
 
-<i>1-19-2022  First draft, complete re-write as Part 1</i>
+<i>1-19-2022  First draft, complete re-write as Part 1
+<br>6-8-2022  Updated for generic-fields version</i>
 
 <br>
 <p align="center">[[/images/011-arrows-and-chart.png|011-arrows-and-chart]]
@@ -29,13 +30,13 @@ This tutorial shows how to run ConceptDatalogger "as is".  Part 2 of this series
 
 ## Robot Preparation
 
-1A. Attach a 12V robot battery and power switch to a **Control Hub**, and turn it on.
+Attach a 12V robot battery and power switch to a **Control Hub**, and turn it on.
 
-1B. **Or** use an Expansion Hub with RC phone, and open the RC app.  Later you will change one line of code from "Control Hub" to (for example) "Expansion Hub 1".
+**Or** use an **Expansion Hub** with RC phone, and open the RC app -- later you will change one line of code from "Control Hub" to (for example) "Expansion Hub 1".
 
-2. On a paired Driver Station device or the RC phone, open Configure Robot and verify that the **active configuration** contains "imu" on the Hub's I2C Bus 0.  It's normally there by default.  Any other hardware (motors, servos, sensors) may be present and configured, but are not used in this example.
+On a paired Driver Station device, open Configure Robot and verify that the **active configuration** contains "imu" on the Hub's I2C Bus 0.  It's normally there by default.  Any other hardware (motors, servos, sensors) may be present and configured, but are not used in this example.
 
-That's it; the sample OpMode needs only this simple 'robot'.  If your Hub is already mounted on a complete robot -- leave it there!
+That's it!  The sample OpMode needs only this simple 'robot'.  If your Hub is already mounted on a complete robot -- leave it there!
 
 The data to be logged and charted will be generated from 4 sources:
 
