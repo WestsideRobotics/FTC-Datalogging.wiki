@@ -29,7 +29,9 @@ This tutorial shows how to run ConceptDatalogger "as is".  Part 2 of this series
 
 ## Robot Preparation
 
-1. Attach a 12V robot battery and power switch to a **Control Hub**, and turn it on.  Or use an Expansion Hub, plug in the RC phone, and open the RC app.
+1A. Attach a 12V robot battery and power switch to a **Control Hub**, and turn it on.
+
+1B. **Or** use an Expansion Hub with RC phone, and open the RC app.  Later you will change one line of code from "Control Hub" to (for example) "Expansion Hub 1".
 
 2. On a paired Driver Station device or the RC phone, open Configure Robot and verify that the **active configuration** contains "imu" on the Hub's I2C Bus 0.  It's normally there by default.  Any other hardware (motors, servos, sensors) may be present and configured, but are not used in this example.
 
@@ -79,6 +81,8 @@ For all 3 methods, first connect the laptop to the internet, and open this link 
 
 <p><br>
 After completing one of the above methods, both files appear in OnBot Java and are stored on the RC device (Control Hub or RC phone).  
+
+If using an Expansion Hub with RC phone, change Line 40 in ConceptDatalogging.java from "Control Hub" to "Expansion Hub 1" (or other configured name for that Hub).
 
 Click the wrench icon "Build Everything", wait for the message "Build Successful".  Now the **compiled** versions of these files are also stored on the RC device.
 
